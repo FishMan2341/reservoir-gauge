@@ -1,0 +1,11 @@
+holdout/
+data/*.gz
+data/*.json
+data/*.pkl
+data/dino_bands.npz
+data/dino_scl.npz
+data/smooth9000.npz
+__pycache__/
+*.pyc
+venv/
+.venv/

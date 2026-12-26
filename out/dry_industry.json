@@ -1,0 +1,49 @@
+{
+ "dino_level_vs_declared_r": 0.1207767449874704,
+ "dino_all_years_16h": {
+  "days": 699,
+  "median_hours": 3.217335666033671,
+  "under_4h": 0.7396280400572246,
+  "under_2h": 0.09728183118741059,
+  "declared_MW_mean": 1532.2114285714285
+ },
+ "dino": {
+  "capacity_used_MWh": 9000.0,
+  "by_year": {
+   "2019": {
+    "days": 334.0,
+    "output_GWh": 1110.958,
+    "pumping_GWh": 1486.09,
+    "round_trip_eff": 0.748,
+    "eff_all_draw": 0.721,
+    "full_cycles_per_year": 133.506,
+    "share_time_under_20pct": 0.063,
+    "share_time_over_80pct": 0.059,
+    "median_daily_swing_MWh": 3698.725,
+    "declared_MW_mean_16h": 1595.497,
+    "declared_share_of_1728MW": 0.923,
+    "days_with_a_unit_at_zero": 0.563,
+    "median_hours_at_declared_power": 3.12,
+    "share_days_under_4h": 0.823,
+    "share_days_under_2h": 0.066
+   },
+   "2020": {
+    "days": 366.0,
+    "output_GWh": 1008.155,
+    "pumping_GWh": 1346.4,
+    "round_trip_eff": 0.749,
+    "eff_all_draw": 0.714,
+    "full_cycles_per_year": 110.559,
+    "share_time_under_20pct": 0.088,
+    "share_time_over_80pct": 0.073,
+    "median_daily_swing_MWh": 3130.775,
+    "declared_MW_mean_16h": 1474.459,
+    "declared_share_of_1728MW": 0.853,
+    "days_with_a_unit_at_zero": 0.664,
+    "median_hours_at_declared_power": 3.375,
+    "share_days_under_4h": 0.661,
+    "share_days_under_2h": 0.126
+   }
+  }
+ }
+}
