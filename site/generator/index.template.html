@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reservoir Gauge: how full is Dinorwig?</title>
+<meta name="description" content="The energy stored in Britain's largest pumped-storage plant, worked out from its public electricity meter and checked against {{images}} satellite images of its lake.">
+<link rel="canonical" href="https://fishman2341.github.io/reservoir-gauge/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="An electricity meter can show how full this lake is">
+<meta property="og:description" content="The energy stored in Dinorwig, worked out from its public meter and checked against {{images}} satellite images. With an asset report for 2019 to 2026.">
+<meta property="og:url" content="https://fishman2341.github.io/reservoir-gauge/">
+<meta property="og:image" content="https://fishman2341.github.io/reservoir-gauge/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Three satellite photographs of Dinorwig's upper lake, each beside a gauge board: {{share_story}}.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f2f5f4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23fff' d='M0 0h16v16H0z'/%3E%3Cpath fill='%2300719a' d='M0 9h16v7H0z'/%3E%3Cpath fill='%231d262b' d='M3 1h7v2H3zM3 5h5v2H3zM3 9h7v2H3zM3 13h5v2H3z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="data.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="style.css">
+<noscript><style>.js{display:none!important}.stage{grid-template-columns:1fr!important}</style></noscript>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top wrap">
+<a class="name" href="#main">Reservoir Gauge</a>
+<nav aria-label="Page"><a href="#test">Test</a><a href="#report">Asset report</a><a href="#plants">Other plants</a><a href="#method">Method</a><a href="https://github.com/FishMan2341/reservoir-gauge">Code</a></nav>
+</header>
+
+<main id="main">
+<section class="hero wrap">
+<div class="say">
+<h1>An electricity meter can show how full this lake is</h1>
+<p class="lede">This is the top lake of Dinorwig in Wales, Britain’s largest pumped-storage plant. It is a giant battery made of water: pumping it uphill stores energy, letting it fall makes power.</p>
+</div>
+
+<div class="gauge" id="gauge" role="group" aria-label="The lake and its gauge, 6 to 19 July 2026">
+<div class="stage">
+<div class="photo"><img id="photo" src="{{first_src}}" width="640" height="640" fetchpriority="high" alt="Dinorwig’s upper lake from above on 9 July 2026: dark water inside a pale, bare rim.">
+<svg id="shore" class="js" viewBox="0 0 880 880" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="halo"/><path class="line"/></svg>
+<p class="stamp" id="stamp">Satellite photo, 9 July 2026, 11:21</p></div>
+<svg id="board" class="js" role="img" aria-label="Gauge board from 0 to 9.1 gigawatt-hours"></svg>
+</div>
+<p class="read" id="read"><b>{{first_pct}} full</b> <span>{{first_gwh}} GWh by the meter on 9 July 2026 at 11:21</span></p>
+<div class="strip js">
+<svg id="meter" aria-hidden="true"></svg>
+<input type="range" id="time" min="0" max="671" step="1" value="166" aria-label="Time, 6 to 19 July 2026">
+</div>
+<div class="controls js">
+<button type="button" id="play" class="play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg><span>Play</span></button>
+{{jumps}}
+</div>
+<p class="fine js">Dashed line: where the meter says the water’s edge should be. The photo fades to grey when it is not from that moment. Times are UTC.</p>
+</div>
+
+<div class="result">
+<p>Its level isn’t published, but its electricity meter is. Add what was pumped, subtract what was generated, and you have a running level.</p>
+<p>Satellites can check it, because the lake shrinks as it empties. On <strong>{{images}} images from {{years_test}}</strong> that were never used to build the method, level and lake size had a <strong>correlation of {{r}}</strong>, where 1 is a perfect match.</p>
+<p class="but">{{repeats}} of those images show one long shutdown, so there are {{states}} separate lake states. It failed at one of two other lakes, and winter is untested. <a href="#limits">All the limits</a></p>
+</div>
+</section>
+
+<section class="books wrap" id="books">
+<div>
+<h2>The books for one day</h2>
+<p>Pumping and falling water both lose energy. Over a full round trip Dinorwig gives back about 75% of what it takes, so each unit pumped is booked at 75%. Each unit generated comes off in full.</p>
+<p>The level can’t pass full or go below empty. Whenever the lake reaches either end, earlier errors are wiped out.</p>
+<p>The tool walks through the meter forwards, then backwards, and averages the two. The result is good to about <strong>±{{band}} GWh</strong>, out of {{full_gwh}} when full.</p>
+</div>
+<div class="scroll" tabindex="0" role="region" aria-label="Ledger for 9 July 2026"><table class="ledger"><caption><span>Dinorwig, 9 July 2026, MWh</span></caption>
+<thead><tr><th scope="col">Entry</th><th scope="col">In</th><th scope="col">Out</th><th scope="col">In the lake</th></tr></thead>
+<tbody>{{ledger_rows}}</tbody></table></div>
+</section>
+
+<section class="slate" id="years">
+<div class="wrap">
+<h2>Eight years of the lake</h2>
+<p>Each strip is a year, filled as the lake was filled. The solid part is the lowest level each day and the pale part shows how far it rose. The plant stood still twice for planned work: {{still1}} days in {{still1_year}} with the lake about {{still1_full}} full, and {{still2}} days in {{still2_year}} with it nearly empty.</p>
+<p class="yread js" id="yread" aria-live="off">&nbsp;</p>
+<div class="sheet js" id="sheet"><svg id="tides" role="img" aria-label="Daily level of the lake for each year from 2019 to 2026. The values are in the daily data file."></svg></div>
+<div class="yctl js"><label for="day">Day</label><input type="range" id="day" min="0" max="1" value="0"><p class="key"><i class="tri"></i> One of the {{images}} test images</p></div>
+<noscript><p>The chart needs JavaScript. The daily levels are in <a href="https://github.com/FishMan2341/reservoir-gauge/blob/main/site-data/level_daily.csv">level_daily.csv</a>.</p></noscript>
+<p class="fine">Inferred from the meter, ±{{band}} GWh. The first and last few weeks of data are left out because the level has not settled there.</p>
+</div>
+</section>
+
+<section class="wrap" id="test">
+<div class="head">
+<h2>The test</h2>
+<p>The rule and the pass mark were fixed in advance, and the test was run once. It needed a correlation of {{bar}} with the low end of its 95% range above {{bar_lo}}. It got {{r}}, with a range of {{r_lo}} to {{r_hi}}.</p>
+</div>
+
+<figure class="exhibit scatter">
+<figcaption><h3>What the meter said against what the photo showed</h3><p>One mark per image, using the simple version of the method that the tool runs. On the line, meter and photo agree. The shaded band is ±{{band}} GWh and holds {{inside}} of {{images}}.</p></figcaption>
+<div class="plotbox js"><svg id="scatter" role="group" aria-label="Scatter of {{images}} images"></svg></div>
+<div class="side">
+<p class="pick js" id="pick" aria-live="polite">&nbsp;</p>
+<dl>
+<div><dt>The worst miss is the photo’s fault</dt><dd>On {{misread_day}} the shaded slope beside the lake was counted as water (blue, below right). The photo then implied {{misread_photo}} GWh and the meter said {{misread_meter}}. It stays in the result, because no image could be dropped by hand.
+<div class="pair"><img src="images/misread-a.webp" width="340" height="340" loading="lazy" alt="Infrared view of the lake on {{misread_day}}: a dark lake inside a pale rim."><img src="images/misread-b.webp" width="340" height="340" loading="lazy" alt="The same view with everything counted as water in blue. The blue runs over the rim and onto the slope below."></div></dd></div>
+<div><dt>The {{still1_year}} misses are the meter’s</dt><dd>The books said {{shut_meter}} GWh for the whole {{still1}} days. The photos imply {{shut_lo}} to {{shut_hi}}. The level was already too high when the shutdown began, and we can’t say why.</dd></div>
+</dl>
+</div>
+<details><summary>All {{images}} images as a table</summary>{{test_table}}</details>
+</figure>
+
+<div class="exhibit">
+<h3>A plain balance beat the cleverer version</h3>
+<p>The test was written for a filter that also weighed other evidence. Plain bookkeeping, run both ways, did slightly better on the same images, so the tool uses that. The switch was made after seeing the result.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Methods compared"><table class="methods"><caption><span>Correlation with the lake’s size on the same {{images}} images. Dot: correlation. Bar: 95% range.</span></caption>
+<thead><tr><th scope="col">Method</th><th scope="col" class="num">Correlation</th><th scope="col" class="plot" aria-hidden="true"><span>0</span><span>0.5</span><span>1</span></th><th scope="col" class="num">95% range</th><th scope="col" class="num">Typical error, hectares</th></tr></thead>
+<tbody>{{methods_rows}}</tbody></table></div>
+<p class="fine">Always guessing the average lake size gives an error of {{err_constant}} hectares. The lake ran from {{small}} to {{big}} hectares in these images.</p>
+</div>
+
+<div class="exhibit">
+<h3>{{photo_count}} of the images, from {{photo_max}} full to {{photo_min}}</h3>
+<p>The percentage is what the meter said. These were chosen by eye for clear skies. The last panel draws all {{photo_count_low}} shorelines together.</p>
+<ul class="photos">{{photos}}<li class="nest"><svg viewBox="180 130 540 620" role="img" aria-label="Eleven shorelines, one inside another">{{contours}}</svg><p><b>All 11</b> <span>shorelines</span></p></li></ul>
+</div>
+
+<div class="exhibit limits" id="limits">
+<h3>What the test doesn’t show</h3>
+<ul>
+<li><b>The evidence is thinner than {{images}} images.</b> With each lake state counted once there are {{states}}. The low end of the range is then {{r_state_lo}}, which misses the {{bar_lo}} it needed.</li>
+<li><b>Winter is untested.</b> {{winter_images}} of the {{images}} images falls between November and February.</li>
+<li><b>It doesn’t carry over.</b> At Cruachan it failed ({{cr_r}} on {{cr_images}} images), because rain fills that lake and no meter sees rain. At Ffestiniog it scored {{ff_r}} on {{ff_images}} images, and just netting recent pumping did as well ({{ff_net}}).</li>
+<li><b>The photos measure area.</b> Turning area into energy relies on images from 2019 and 2020 and on the published {{full_gwh}} GWh capacity. One trade source says 10.4.</li>
+<li><b>It is no use for trading.</b> The level didn’t help forecast output, pumping or price in about 100 comparisons.</li>
+</ul>
+</div>
+</section>
+
+<section class="report wrap" id="report">
+<div class="head">
+<h2>Asset report: Dinorwig, 2019 to 2026</h2>
+<p>The same records make an owner’s report on the plant. Two kinds of figure appear here, and each one is marked.</p>
+<dl class="kinds">
+<div><dt><small class="kind measured">Measured</small></dt><dd>Straight from public filings: the meter, each unit’s declared maximum output, and the operator’s outage notices.</dd></div>
+<div><dt><small class="kind inferred">Inferred</small></dt><dd>Needs the level worked out on this page, with its ±{{band}} GWh.</dd></div>
+</dl>
+</div>
+
+<figure class="exhibit half">
+<figcaption><p class="no">Exhibit 1 <small class="kind measured">Measured</small></p><h3>Efficiency held at {{eff_all}}%. Declared power fell from {{dec19}} of rating to {{dec25}}.</h3><p>Declared power is the most the plant told the grid it could deliver. It averaged {{dec19_mw}} MW in 2019 and {{dec25_mw}} MW in 2025, against a rating of {{rated}}, and was back to {{dec26}} in 2026. Efficiency stayed between {{eff_lo}} and {{eff_hi}}.</p></figcaption>
+<div class="plotbox js"><svg id="exh1" role="img" aria-label="Efficiency and declared power by year. The values are in the table below."></svg></div>
+</figure>
+
+<figure class="exhibit half">
+<figcaption><p class="no">Exhibit 2 <small class="kind inferred">Inferred</small></p><h3>A full-power run would last about three hours</h3><p>On a median day at 16:00 UTC the lake held {{h_lo}} to {{h_hi}} hours at full rating, in every year. At the power it had declared, hours rose from {{h19}} to {{h26}}. That is mostly fewer units drawing on the lake, since its own level changed little. The shaded range is the ±{{band}} GWh.</p></figcaption>
+<div class="plotbox js"><svg id="exh2" role="img" aria-label="Hours of stored energy by year. The values are in the table that follows."></svg></div>
+</figure>
+
+<figure class="exhibit">
+<figcaption><p class="no">Exhibit 3 <small class="kind measured">Measured</small></p><h3>The lost power is whole units out of service</h3><p>{{long_unit}} was out for {{long_days}} days, from {{long_from}} to {{long_to}}. The operator’s notices cover all {{n_out}} outages of 14 days or more, and call {{n_planned}} of them planned. Units that were available declared {{each_lo}} to {{each_hi}} MW each, year after year.</p></figcaption>
+<p class="swatches js"><span><i></i> Planned</span> <span><i class="un"></i> Unplanned</span></p>
+<p class="pick js" id="opick" aria-live="polite">&nbsp;</p>
+<div class="plotbox js"><svg id="exh3" role="group" aria-label="Outages of the six units from 2019 to 2026"></svg></div>
+<details><summary>All {{n_out}} outages as a table</summary>{{outage_table}}</details>
+</figure>
+
+{{availability_exhibit}}<!-- Exhibit 4, the comparison with the regulator's availability evidence, goes here. See AVAILABILITY_EXHIBIT in generator/build.py. -->
+
+<div class="exhibit">
+<h3>Year by year</h3>
+{{year_table}}
+<details><summary>Hours of stored energy, with error ranges</summary>{{hours_table}}</details>
+<p class="fine">A full cycle is {{full_mwh}} MWh of output. Load factor is output as a share of running at full rating all year. The two shutdowns weigh on 2023 and 2025.</p>
+<p><a href="https://github.com/FishMan2341/reservoir-gauge/blob/main/ASSET_REPORT.md">Read the full report</a>, with cross-checks against government statistics.</p>
+</div>
+</section>
+
+<section class="wrap" id="plants">
+<div class="head">
+<h2>The other three plants</h2>
+<p>Britain has four pumped-storage plants. Every one spent a long spell well under its rating. No lake level is given for the other three, because the method failed, did no better than a simple rule, or was not tested there.</p>
+</div>
+<figure class="exhibit">
+<figcaption><p class="no">Exhibit {{plants_no}} <small class="kind measured">Measured</small></p><h3>Declared power as a share of rating</h3></figcaption>
+<div class="small js" id="small"></div>
+<dl class="plantnotes">
+<div><dt>Ffestiniog</dt><dd>Lowest at {{ff_low}} in {{ff_low_year}}, during a nine-year rebuild.</dd></div>
+<div><dt>Cruachan</dt><dd>Lowest at {{cr_low}} in {{cr_low_year}}. Its owner blames a failed grid connection, which is a network fault and not a plant one.</dd></div>
+<div><dt>Foyers</dt><dd>Lowest at {{fo_low}} in {{fo_low_year}}, when it was shut for part of the year.</dd></div>
+</dl>
+<details><summary>Declared power and load factor for all four</summary>{{plants_table}}{{load_table}}</details>
+</figure>
+</section>
+
+<section class="wrap method" id="method">
+<div class="head"><h2>Method, code and data</h2></div>
+<div class="cols">
+<div>
+<h3>The steps</h3>
+<ol>
+<li>Take each unit’s metered energy for every half hour. Leave out draws under 10 MWh, when a machine spins in air without pumping.</li>
+<li>Add 75% of pumping, subtract output, and hold the level between 0 and {{full_mwh}} MWh. Do it forwards and backwards and average the two.</li>
+<li>Count water pixels in clear Sentinel-2 images and compare. The link between area and energy was set on 2019 and 2020 only.</li>
+</ol>
+<p>The meter comes out about a week late and the backward pass needs later data, so this is a history and not a live reading.</p>
+<p>The dashed line on the opening photo is a drawing aid. Its size comes from the meter and its shape from the {{photo_count_low}} photos below the test.</p>
+</div>
+<div>
+<h3>Run it yourself</h3>
+<pre tabindex="0"><code>git clone https://github.com/FishMan2341/reservoir-gauge
+cd reservoir-gauge
+pip install .
+reservoir-gauge level dinorwig \
+  --start 2024-01-01 --end 2024-06-01
+reservoir-gauge report dinorwig \
+  --start 2024-01-01 --end 2025-01-01 \
+  --out my-report</code></pre>
+<p>Python 3.11 or later. No account or key. A one-year report took about two and a half minutes, most of it downloading.</p>
+</div>
+<div>
+<h3>Read or reuse</h3>
+<ul class="links">
+<li><a href="https://github.com/FishMan2341/reservoir-gauge/blob/main/RESULT.md">The test result in full</a></li>
+<li><a href="https://github.com/FishMan2341/reservoir-gauge/blob/main/CANDIDATE.md">The rule fixed before the test</a></li>
+<li><a href="https://github.com/FishMan2341/reservoir-gauge/blob/main/RESEARCH_LEDGER.md">Research ledger: everything tried, including what failed</a></li>
+<li><a href="https://github.com/FishMan2341/reservoir-gauge/blob/main/site-data/SCHEMA.md">Data files and what each column means</a></li>
+<li><a href="https://github.com/FishMan2341/reservoir-gauge/blob/main/site-data/level_daily.csv">Daily level, 2019 to 2026 (CSV)</a></li>
+<li><a href="https://github.com/FishMan2341/reservoir-gauge/blob/main/site-data/satellite_observations.csv">Every satellite image, used or not (CSV)</a></li>
+</ul>
+</div>
+<div>
+<h3>Who did this</h3>
+<p>AI agents (Claude, by Anthropic) did the research, the coding and the writing, directed by the repository’s owner. No hydropower engineer has reviewed it, and nobody in the industry has been asked whether it is useful.</p>
+<p>This idea was picked from a large search in which most ideas failed. The ledger lists them. Rebuilding stored energy from output data has been done before, for <a href="https://arxiv.org/html/2607.13002">Australian batteries</a>.</p>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="wrap">
+<p>Contains modified Copernicus Sentinel data 2019 to 2026 (<a href="https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice">terms</a>). Each photo shown is Sentinel-2, from the year in its date, cropped, enlarged and brightened. Contains BMRS data © Elexon Limited copyright and database right 2026 (<a href="https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/">licence</a>).</p>
+<p>Not investment advice. Code under the MIT licence; data and images under the terms above. Typefaces: Schibsted Grotesk and Sofia Sans, SIL Open Font License.</p>
+</footer>
+</body>
+</html>

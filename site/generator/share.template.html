@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<!-- Source of ../share.png. Serve site/ locally and take a 1200 x 627 screenshot of /generator/share.html. share.html is written by build.py from share.template.html. -->
+<html lang="en-GB"><head><meta charset="utf-8"><link rel="icon" href="data:,"><meta name="robots" content="noindex"><title>Share image</title><style>
+@font-face{font-family:"Schibsted Grotesk";src:url(../fonts/schibsted-grotesk.woff2) format("woff2");font-weight:400 900}
+@font-face{font-family:Digits;src:url(../fonts/sofia-digits.woff2) format("woff2");font-weight:800}
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:627px;overflow:hidden;background:#f2f5f4;color:#1d262b;font-family:"Schibsted Grotesk";padding:34px 44px 0}
+h1{font-size:64px;line-height:1.02;letter-spacing:-.032em;font-weight:800;max-width:1060px;text-wrap:balance}
+.r{display:grid;grid-template-columns:repeat(3,1fr);gap:27px;margin-top:28px}
+figure div{display:flex;gap:6px;height:314px}img{width:300px;height:314px;object-fit:cover}
+svg text{font:800 23px Digits}
+figcaption{display:flex;justify-content:space-between;align-items:baseline;font-size:28px;margin-top:9px;font-weight:500}figcaption b{font-weight:800}
+footer{font-size:15.5px;margin-top:9px;color:#4d5a61}
+</style></head><body>
+<h1>An electricity meter can show how full this lake is</h1>
+<div class="r">{{share_panels}}</div>
+<footer>Dinorwig, Wales. Contains modified Copernicus Sentinel data 2025 and 2026, and BMRS data © Elexon Limited copyright and database right 2026.</footer>
+</body></html>
