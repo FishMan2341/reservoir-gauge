@@ -148,7 +148,9 @@ Station standstills of three days or more, with no unit pumping or generating:
 
 Over all 2,543 days, stored energy covered less than four hours of declared output on 40% of days and less than two on 4%. This says what was in the lake, not what the plant could be relied on for: the operator can refill before a tight evening.
 
-**No British plant publishes this directly yet.** Since 30 June 2026 storage plants can file the energy they are able to deliver, under a rule change called [GC0166](https://www.neso.energy/news/gc0166-goes-live-enabling-smarter-use-limited-duration-assets). Batteries file it in volume. From 29 June to 26 December 2026 Elexon held no such record for any of the 16 pumped-storage units.
+**No public filing gives this for these plants.** Since 25 June 2026 Elexon has carried a new filing: the energy a unit could still deliver, or take in, if the grid operator called on it (rule change [GC0166](https://www.neso.energy/news/gc0166-goes-live-enabling-smarter-use-limited-duration-assets)). NESO moved units over in stages, five at first. On the morning of 10 December 294 units filed it, mostly batteries and groups of small sites. Elexon held no such record for any of the 16 pumped-storage units from 20 June to 26 December 2026.
+
+This is not a failing. NESO's [guide](https://www.neso.energy/document/381741/download) presents the filing as a tool for "electricity storage modules". The [Grid Code](https://www.neso.energy/document/385426/download) says a pumped-storage unit does not count as part of an electricity storage unit unless its owner declares it. The proposer wanted every technology to file, but units not limited by energy can stay on a default value ([final report](https://www.neso.energy/document/364346/download), page 6). No document was found that says whether pumped storage is expected to file.
 
 ## Time at each level
 *Inferred.* Share of half hours in each fifth of 9,100 MWh.
