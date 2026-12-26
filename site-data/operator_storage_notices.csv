@@ -1,0 +1,8 @@
+day,from_utc,to_utc,units,operator_said,withdrawn,implies,inferred_mwh_at_start,share_full,share_of_all_time_lower
+2021-09-09,2021-09-09T20:00:00Z,2021-09-09T22:00:00Z,DINO-4,stored energy management constraints,True,low,1884,0.207,0.13
+2022-06-09,2022-06-09T04:00:00Z,2022-06-23T04:00:00Z,DINO-2 DINO-4 DINO-5 DINO-6,Unit is fully available commercially. Maintenance work occuring on top reservoir which may impact target storage levels during this period,True,no direction stated,3786,0.416,0.345
+2023-05-12,2023-05-12T23:00:00Z,2023-05-13T03:00:00Z,DINO-2 DINO-4,Running restriction due to low lake level,False,low,1103,0.121,0.082
+2023-05-13,2023-05-13T20:30:00Z,2023-05-14T05:00:00Z,DINO-2 DINO-3 DINO-4,Forced outage to manage low lake levels / Running restriction due to low lake level,False,low,1196,0.131,0.086
+2025-09-13,2025-09-13T14:30:00Z,2025-09-13T16:30:00Z,DINO-1 DINO-2,Storage Capacity,False,high,7572,0.832,0.868
+2025-11-12,2025-11-12T05:30:00Z,2025-11-12T07:00:00Z,DINO-1 DINO-2 DINO-5 DINO-6,Storage Capacity,False,high,8890,0.977,0.992
+2026-02-19,2026-02-19T17:30:00Z,2026-02-19T23:00:00Z,DINO-1 DINO-2 DINO-5 DINO-6,Storage Capacity,False,low,39,0.004,0.001

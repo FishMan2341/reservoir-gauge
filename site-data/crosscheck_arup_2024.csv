@@ -1,0 +1,17 @@
+plant,unit,hours_at_zero_2024,longest_spell_hours,arup_hours_at_zero,arup_longest_spell_hours,share_of_time_available
+Dinorwig,DINO-1,1942.5,1012,1942,499.5,0.77886
+Dinorwig,DINO-2,7286,7103.5,,,0.17054
+Dinorwig,DINO-3,351.5,80.5,346,80,0.95998
+Dinorwig,DINO-4,476,187,,,0.94581
+Dinorwig,DINO-5,6682,6640.5,,,0.2393
+Dinorwig,DINO-6,6668.5,6640.5,,,0.24084
+Ffestiniog,FFES-1,3121,1958.5,,,0.64469
+Ffestiniog,FFES-2,1965,1233,,,0.7763
+Ffestiniog,FFES-3,8781,8703,,,0.00034153
+Ffestiniog,FFES-4,8714.5,8714.5,,,0.0079121
+Cruachan,CRUA-1,460.5,302,458,301,0.94758
+Cruachan,CRUA-2,463.5,278,461,402,0.94723
+Cruachan,CRUA-3,1358.5,656.5,,,0.84534
+Cruachan,CRUA-4,2568.5,1186.5,,,0.70759
+Foyers,FOYE-1,1158,535.5,1153.5,335.5,0.86817
+Foyers,FOYE-2,805.5,616.5,802.5,336.5,0.9083

@@ -1,0 +1,11 @@
+# What was tried for the tool and asset report
+All of this came after the frozen test, on 26 December 2026. It adds to the [research ledger](../RESEARCH_LEDGER.md) and changes no verdict.
+
+- **Method.** The plain two-way 75% balance was chosen because the test had already shown it doing better than the filter. No new method, efficiency or capacity was tried. The capacity moved from the filter's 9,000 MWh to the published 9,100 that the frozen plain balance used.
+- **Settled flag.** The gap allowed between a walk that starts empty and one that starts full was first 1 MWh, which left too much unsettled. It is now 100 MWh.
+- **Error band.** One rule, one try: the 90% rank of the 41 unseen misses, rounded up to the next 100 MWh. Coverage is 38 of 41 on the images that set it, so it is a description and not a second test.
+- **Operator notices.** One check, in `operator_notices.py`. Three of the notices had been seen before the rule was written. Six of six agreed. Score 0.427 out of 0.5, highest among whole-day shifts 0.423.
+- **Deliverable energy filings.** Looked up for all 16 pumped-storage units from 29 June to 26 December 2026. None found, against tens of thousands for batteries.
+- **Arup comparison.** One try per unit. Total hours matched within 6. The longest spells matched for two units of six.
+- **DUKES comparison.** One try. Three gaps above 2% are unexplained.
+- **Images.** Eleven dates picked by eye from the clear ones.

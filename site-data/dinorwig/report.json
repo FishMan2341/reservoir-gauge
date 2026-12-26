@@ -1,0 +1,809 @@
+{
+ "plant": "Dinorwig",
+ "status": "validated",
+ "status_note": "Matched the upper lake's area in 41 unseen Sentinel-2 images, 2021 to 2026 (34 distinct lake states). Winter is untested.",
+ "start": "2019-02-01",
+ "end": "2026-12-01",
+ "rated_mw": 1728,
+ "storage_mwh": 9100,
+ "band": {
+  "half_width_mwh": 1200.0,
+  "target_coverage": 0.9,
+  "images": 41,
+  "images_inside": 38,
+  "lake_states": 34,
+  "lake_states_inside": 32,
+  "largest_miss_mwh": 4090,
+  "curve_mwh_from_ha": [
+   -0.5091896611197726,
+   732.6265041090948,
+   -11308.61577200062
+  ],
+  "covers": "All but one of the 41 images fall between March and October, late morning. Winter is untested.",
+  "leaves_out": "Any error in the published 9.1 GWh itself, which would stretch every level by the same share."
+ },
+ "tables": {
+  "operation": {
+   "title": "Energy, efficiency and use",
+   "source": "public filings",
+   "definition": "Output and pumping are metered at the grid connection. Pumping leaves out draws under 10 MWh per unit per half hour (machines spinning in air); the `all_draw` efficiency counts them. Round-trip efficiency is output divided by pumping. The stored energy at the two year ends can differ, which moves it by at most `efficiency_unknown_store_change`. A full cycle is 9,100 MWh of output (published capacity), scaled to a 365.25-day year. Load factor is output over 1,728 MW held through every half hour covered. A start is one unit going from not generating (or not pumping) to doing so between half hours.",
+   "rows": [
+    {
+     "year": 2019,
+     "days_covered": 334.0,
+     "output_gwh": 1110.95825,
+     "pumping_gwh": 1486.09025,
+     "round_trip_efficiency": 0.74757,
+     "round_trip_efficiency_all_draw": 0.72066,
+     "efficiency_unknown_store_change": 0.00612,
+     "full_cycles_per_year": 133.50579,
+     "load_factor": 0.0802,
+     "highest_output_mw": 1462.8,
+     "share_of_time_generating": 0.43232,
+     "share_of_time_pumping": 0.25031,
+     "generating_starts_per_unit_per_year": 530.37799,
+     "pumping_starts_per_unit_per_year": 318.40906,
+     "half_hours_with_missing_readings": 0
+    },
+    {
+     "year": 2020,
+     "days_covered": 366.0,
+     "output_gwh": 1008.15535,
+     "pumping_gwh": 1346.3998,
+     "round_trip_efficiency": 0.74878,
+     "round_trip_efficiency_all_draw": 0.71448,
+     "efficiency_unknown_store_change": 0.00676,
+     "full_cycles_per_year": 110.55928,
+     "load_factor": 0.06642,
+     "highest_output_mw": 1590.8,
+     "share_of_time_generating": 0.33755,
+     "share_of_time_pumping": 0.26628,
+     "generating_starts_per_unit_per_year": 520.26503,
+     "pumping_starts_per_unit_per_year": 322.33811,
+     "half_hours_with_missing_readings": 48
+    },
+    {
+     "year": 2021,
+     "days_covered": 365.0,
+     "output_gwh": 1305.34975,
+     "pumping_gwh": 1740.8348,
+     "round_trip_efficiency": 0.74984,
+     "round_trip_efficiency_all_draw": 0.7272,
+     "efficiency_unknown_store_change": 0.00523,
+     "full_cycles_per_year": 143.54328,
+     "load_factor": 0.08623,
+     "highest_output_mw": 1500.3,
+     "share_of_time_generating": 0.40868,
+     "share_of_time_pumping": 0.27842,
+     "generating_starts_per_unit_per_year": 593.23938,
+     "pumping_starts_per_unit_per_year": 297.37021,
+     "half_hours_with_missing_readings": 0
+    },
+    {
+     "year": 2022,
+     "days_covered": 365.0,
+     "output_gwh": 1279.85225,
+     "pumping_gwh": 1719.55155,
+     "round_trip_efficiency": 0.74429,
+     "round_trip_efficiency_all_draw": 0.7239,
+     "efficiency_unknown_store_change": 0.00529,
+     "full_cycles_per_year": 140.73944,
+     "load_factor": 0.08455,
+     "highest_output_mw": 1500.3,
+     "share_of_time_generating": 0.44829,
+     "share_of_time_pumping": 0.31341,
+     "generating_starts_per_unit_per_year": 572.89212,
+     "pumping_starts_per_unit_per_year": 281.85959,
+     "half_hours_with_missing_readings": 0
+    },
+    {
+     "year": 2023,
+     "days_covered": 365.0,
+     "output_gwh": 856.41869,
+     "pumping_gwh": 1141.38283,
+     "round_trip_efficiency": 0.75033,
+     "round_trip_efficiency_all_draw": 0.72325,
+     "efficiency_unknown_store_change": 0.00797,
+     "full_cycles_per_year": 94.1764,
+     "load_factor": 0.05658,
+     "highest_output_mw": 1500.0,
+     "share_of_time_generating": 0.29492,
+     "share_of_time_pumping": 0.21079,
+     "generating_starts_per_unit_per_year": 361.58082,
+     "pumping_starts_per_unit_per_year": 175.11986,
+     "half_hours_with_missing_readings": 0
+    },
+    {
+     "year": 2024,
+     "days_covered": 366.0,
+     "output_gwh": 1134.4096,
+     "pumping_gwh": 1511.26095,
+     "round_trip_efficiency": 0.75064,
+     "round_trip_efficiency_all_draw": 0.72538,
+     "efficiency_unknown_store_change": 0.00602,
+     "full_cycles_per_year": 124.40494,
+     "load_factor": 0.07474,
+     "highest_output_mw": 1556.2,
+     "share_of_time_generating": 0.38155,
+     "share_of_time_pumping": 0.2874,
+     "generating_starts_per_unit_per_year": 490.65915,
+     "pumping_starts_per_unit_per_year": 233.02152,
+     "half_hours_with_missing_readings": 0
+    },
+    {
+     "year": 2025,
+     "days_covered": 365.0,
+     "output_gwh": 726.57915,
+     "pumping_gwh": 961.61835,
+     "round_trip_efficiency": 0.75558,
+     "round_trip_efficiency_all_draw": 0.72658,
+     "efficiency_unknown_store_change": 0.00946,
+     "full_cycles_per_year": 79.89855,
+     "load_factor": 0.048,
+     "highest_output_mw": 1644.8,
+     "share_of_time_generating": 0.20993,
+     "share_of_time_pumping": 0.1778,
+     "generating_starts_per_unit_per_year": 250.00445,
+     "pumping_starts_per_unit_per_year": 141.93048,
+     "half_hours_with_missing_readings": 0
+    },
+    {
+     "year": 2026,
+     "days_covered": 334.0,
+     "output_gwh": 921.6842,
+     "pumping_gwh": 1229.3253,
+     "round_trip_efficiency": 0.74975,
+     "round_trip_efficiency_all_draw": 0.72379,
+     "efficiency_unknown_store_change": 0.0074,
+     "full_cycles_per_year": 110.7604,
+     "load_factor": 0.06654,
+     "highest_output_mw": 1359.1,
+     "share_of_time_generating": 0.3198,
+     "share_of_time_pumping": 0.27738,
+     "generating_starts_per_unit_per_year": 366.52582,
+     "pumping_starts_per_unit_per_year": 215.24963,
+     "half_hours_with_missing_readings": 0
+    }
+   ]
+  },
+  "declared": {
+   "title": "Declared power",
+   "source": "public filings",
+   "definition": "The sum over units of the maximum output each declared it could deliver (Elexon MELS), latest submission in force, averaged over all half hours and at 16:00 UTC. The share is of 1,728 MW.",
+   "rows": [
+    {
+     "year": 2019,
+     "declared_mw_mean": 1589.40868,
+     "declared_mw_mean_1600": 1595.49701,
+     "declared_mw_highest": 1800.0,
+     "declared_share_of_rating": 0.9198,
+     "units_at_zero_mean": 0.68806,
+     "share_of_time_all_units_at_zero": 0.0015
+    },
+    {
+     "year": 2020,
+     "declared_mw_mean": 1458.90283,
+     "declared_mw_mean_1600": 1474.45902,
+     "declared_mw_highest": 1800.0,
+     "declared_share_of_rating": 0.84427,
+     "units_at_zero_mean": 1.13331,
+     "share_of_time_all_units_at_zero": 0.00091
+    },
+    {
+     "year": 2021,
+     "declared_mw_mean": 1246.91473,
+     "declared_mw_mean_1600": 1267.39726,
+     "declared_mw_highest": 1500.0,
+     "declared_share_of_rating": 0.72159,
+     "units_at_zero_mean": 1.84332,
+     "share_of_time_all_units_at_zero": 0.00342
+    },
+    {
+     "year": 2022,
+     "declared_mw_mean": 1110.4024,
+     "declared_mw_mean_1600": 1126.0274,
+     "declared_mw_highest": 1500.0,
+     "declared_share_of_rating": 0.64259,
+     "units_at_zero_mean": 2.29852,
+     "share_of_time_all_units_at_zero": 0.00559
+    },
+    {
+     "year": 2023,
+     "declared_mw_mean": 702.89384,
+     "declared_mw_mean_1600": 707.67123,
+     "declared_mw_highest": 1500.0,
+     "declared_share_of_rating": 0.40677,
+     "units_at_zero_mean": 3.65685,
+     "share_of_time_all_units_at_zero": 0.32511
+    },
+    {
+     "year": 2024,
+     "declared_mw_mean": 991.07172,
+     "declared_mw_mean_1600": 1004.13115,
+     "declared_mw_highest": 1800.0,
+     "declared_share_of_rating": 0.57354,
+     "units_at_zero_mean": 2.66467,
+     "share_of_time_all_units_at_zero": 0.00046
+    },
+    {
+     "year": 2025,
+     "declared_mw_mean": 617.14726,
+     "declared_mw_mean_1600": 626.1863,
+     "declared_mw_highest": 1800.0,
+     "declared_share_of_rating": 0.35715,
+     "units_at_zero_mean": 3.9335,
+     "share_of_time_all_units_at_zero": 0.37471
+    },
+    {
+     "year": 2026,
+     "declared_mw_mean": 868.91841,
+     "declared_mw_mean_1600": 877.99401,
+     "declared_mw_highest": 1500.0,
+     "declared_share_of_rating": 0.50285,
+     "units_at_zero_mean": 3.10317,
+     "share_of_time_all_units_at_zero": 0.00362
+    }
+   ]
+  },
+  "unit_availability": {
+   "title": "Time each unit was available",
+   "source": "public filings",
+   "definition": "Share of half hours in which the unit declared a maximum output above zero, at any size. This is the definition used in Arup's 2026 note for Ofgem. It is not Ofgem's licence measure, which counts partial output and pumping too.",
+   "rows": [
+    {
+     "year": 2019,
+     "share_available_DINO-1": 0.97181,
+     "share_available_DINO-2": 0.99551,
+     "share_available_DINO-3": 0.75318,
+     "share_available_DINO-4": 0.69199,
+     "share_available_DINO-5": 0.91922,
+     "share_available_DINO-6": 0.98023,
+     "share_available_mean_of_units": 0.88532
+    },
+    {
+     "year": 2020,
+     "share_available_DINO-1": 0.66906,
+     "share_available_DINO-2": 0.85997,
+     "share_available_DINO-3": 0.96351,
+     "share_available_DINO-4": 0.97165,
+     "share_available_DINO-5": 0.59705,
+     "share_available_DINO-6": 0.80544,
+     "share_available_mean_of_units": 0.81111
+    },
+    {
+     "year": 2021,
+     "share_available_DINO-1": 0.0,
+     "share_available_DINO-2": 0.52922,
+     "share_available_DINO-3": 0.95245,
+     "share_available_DINO-4": 0.95634,
+     "share_available_DINO-5": 0.80422,
+     "share_available_DINO-6": 0.91444,
+     "share_available_mean_of_units": 0.69278
+    },
+    {
+     "year": 2022,
+     "share_available_DINO-1": 0.0,
+     "share_available_DINO-2": 0.80965,
+     "share_available_DINO-3": 0.52243,
+     "share_available_DINO-4": 0.44007,
+     "share_available_DINO-5": 0.954,
+     "share_available_DINO-6": 0.97534,
+     "share_available_mean_of_units": 0.61691
+    },
+    {
+     "year": 2023,
+     "share_available_DINO-1": 0.0,
+     "share_available_DINO-2": 0.38447,
+     "share_available_DINO-3": 0.64909,
+     "share_available_DINO-4": 0.45616,
+     "share_available_DINO-5": 0.35422,
+     "share_available_DINO-6": 0.4992,
+     "share_available_mean_of_units": 0.39053
+    },
+    {
+     "year": 2024,
+     "share_available_DINO-1": 0.77886,
+     "share_available_DINO-2": 0.17054,
+     "share_available_DINO-3": 0.95998,
+     "share_available_DINO-4": 0.94581,
+     "share_available_DINO-5": 0.2393,
+     "share_available_DINO-6": 0.24084,
+     "share_available_mean_of_units": 0.55589
+    },
+    {
+     "year": 2025,
+     "share_available_DINO-1": 0.57894,
+     "share_available_DINO-2": 0.54538,
+     "share_available_DINO-3": 0.22677,
+     "share_available_DINO-4": 0.21027,
+     "share_available_DINO-5": 0.25417,
+     "share_available_DINO-6": 0.25097,
+     "share_available_mean_of_units": 0.34442
+    },
+    {
+     "year": 2026,
+     "share_available_DINO-1": 0.24788,
+     "share_available_DINO-2": 0.24039,
+     "share_available_DINO-3": 0.71987,
+     "share_available_DINO-4": 0.70403,
+     "share_available_DINO-5": 0.81331,
+     "share_available_DINO-6": 0.17134,
+     "share_available_mean_of_units": 0.48281
+    }
+   ]
+  },
+  "standstills": {
+   "title": "Station standstills of three days or more",
+   "source": "public filings",
+   "definition": "No unit pumped or generated. Readings Elexon does not hold count as no flow and are counted in the last column.",
+   "rows": [
+    {
+     "start_utc": "2023-05-16T05:00:00Z",
+     "end_utc": "2023-09-11T15:00:00Z",
+     "days": 118.41667,
+     "half_hours_without_readings": 0
+    },
+    {
+     "start_utc": "2025-03-31T19:30:00Z",
+     "end_utc": "2025-08-14T18:00:00Z",
+     "days": 135.9375,
+     "half_hours_without_readings": 0
+    }
+   ]
+  },
+  "unit_outages": {
+   "title": "Units declared at zero for 14 days or more",
+   "source": "public filings",
+   "definition": "Unbroken spells in which a unit declared a maximum output of zero. The cause is the operator's own wording in its outage notices (REMIT).",
+   "rows": [
+    {
+     "unit": "T_DINO-3",
+     "start_utc": "2019-04-05T18:00:00Z",
+     "end_utc": "2019-06-07T08:00:00Z",
+     "days": 62.58333,
+     "operator_stated_cause": "Mechanical (planned)"
+    },
+    {
+     "unit": "T_DINO-4",
+     "start_utc": "2019-05-11T16:00:00Z",
+     "end_utc": "2019-08-16T17:30:00Z",
+     "days": 97.0625,
+     "operator_stated_cause": "Mechanical (planned)"
+    },
+    {
+     "unit": "T_DINO-6",
+     "start_utc": "2020-05-26T19:00:00Z",
+     "end_utc": "2020-07-25T09:30:00Z",
+     "days": 59.60417,
+     "operator_stated_cause": "Overhaul (planned)"
+    },
+    {
+     "unit": "T_DINO-5",
+     "start_utc": "2020-08-14T19:30:00Z",
+     "end_utc": "2021-03-01T16:00:00Z",
+     "days": 198.85417,
+     "operator_stated_cause": "Overhaul (planned)"
+    },
+    {
+     "unit": "T_DINO-1",
+     "start_utc": "2020-09-13T18:30:00Z",
+     "end_utc": "2024-01-26T16:30:00Z",
+     "days": 1229.91667,
+     "operator_stated_cause": "Mechanical (unplanned)"
+    },
+    {
+     "unit": "T_DINO-2",
+     "start_utc": "2020-09-23T18:00:00Z",
+     "end_utc": "2020-10-16T09:00:00Z",
+     "days": 22.625,
+     "operator_stated_cause": "Mechanical (planned)"
+    },
+    {
+     "unit": "T_DINO-2",
+     "start_utc": "2021-05-08T06:30:00Z",
+     "end_utc": "2021-10-18T11:30:00Z",
+     "days": 163.20833,
+     "operator_stated_cause": "Overhaul (planned)"
+    },
+    {
+     "unit": "T_DINO-3",
+     "start_utc": "2022-05-09T02:30:00Z",
+     "end_utc": "2022-10-19T10:00:00Z",
+     "days": 163.3125,
+     "operator_stated_cause": "Overhaul (planned)"
+    },
+    {
+     "unit": "T_DINO-4",
+     "start_utc": "2022-06-12T21:00:00Z",
+     "end_utc": "2023-03-13T19:00:00Z",
+     "days": 273.91667,
+     "operator_stated_cause": "Overhaul (planned)"
+    },
+    {
+     "unit": "T_DINO-2",
+     "start_utc": "2022-10-26T09:30:00Z",
+     "end_utc": "2022-12-21T13:00:00Z",
+     "days": 56.14583,
+     "operator_stated_cause": "Electrical (unplanned)"
+    },
+    {
+     "unit": "T_DINO-5",
+     "start_utc": "2023-04-11T22:00:00Z",
+     "end_utc": "2023-04-27T21:30:00Z",
+     "days": 15.97917,
+     "operator_stated_cause": "Mechanical (planned)"
+    },
+    {
+     "unit": "T_DINO-6",
+     "start_utc": "2023-04-17T20:30:00Z",
+     "end_utc": "2023-10-07T17:30:00Z",
+     "days": 172.875,
+     "operator_stated_cause": "To facilitate work on Dino-1 and Dino-2 + Overhaul (planned)"
+    },
+    {
+     "unit": "T_DINO-2",
+     "start_utc": "2023-05-16T03:00:00Z",
+     "end_utc": "2023-12-10T16:30:00Z",
+     "days": 208.5625,
+     "operator_stated_cause": "Mechanical (planned)"
+    },
+    {
+     "unit": "T_DINO-3",
+     "start_utc": "2023-05-16T04:30:00Z",
+     "end_utc": "2023-09-11T14:30:00Z",
+     "days": 118.41667,
+     "operator_stated_cause": "To facilitate work on Dino-1 and Dino-2 (planned)"
+    },
+    {
+     "unit": "T_DINO-4",
+     "start_utc": "2023-05-16T04:30:00Z",
+     "end_utc": "2023-09-11T14:30:00Z",
+     "days": 118.41667,
+     "operator_stated_cause": "To facilitate work on Dino-1 and Dino-2 (planned)"
+    },
+    {
+     "unit": "T_DINO-5",
+     "start_utc": "2023-05-16T04:30:00Z",
+     "end_utc": "2023-12-14T12:00:00Z",
+     "days": 212.3125,
+     "operator_stated_cause": "Overhaul (planned); To facilitate work on Dino-1 and Dino-2 and routine maintenance outage work (planned)"
+    },
+    {
+     "unit": "T_DINO-1",
+     "start_utc": "2024-03-02T07:30:00Z",
+     "end_utc": "2024-04-13T11:30:00Z",
+     "days": 42.16667,
+     "operator_stated_cause": "Mechanical (planned)"
+    },
+    {
+     "unit": "T_DINO-2",
+     "start_utc": "2024-03-11T00:30:00Z",
+     "end_utc": "2025-01-17T17:30:00Z",
+     "days": 312.70833,
+     "operator_stated_cause": "Overhaul (planned)"
+    },
+    {
+     "unit": "T_DINO-5",
+     "start_utc": "2024-03-30T07:30:00Z",
+     "end_utc": "2025-01-30T11:30:00Z",
+     "days": 306.16667,
+     "operator_stated_cause": "Electrical (planned)"
+    },
+    {
+     "unit": "T_DINO-6",
+     "start_utc": "2024-03-30T07:30:00Z",
+     "end_utc": "2025-01-29T14:30:00Z",
+     "days": 305.29167,
+     "operator_stated_cause": "Electrical (planned)"
+    },
+    {
+     "unit": "T_DINO-6",
+     "start_utc": "2025-02-16T05:30:00Z",
+     "end_utc": "2025-10-13T13:30:00Z",
+     "days": 239.33333,
+     "operator_stated_cause": "Mechanical (planned)"
+    },
+    {
+     "unit": "T_DINO-5",
+     "start_utc": "2025-03-02T05:30:00Z",
+     "end_utc": "2025-10-24T10:30:00Z",
+     "days": 236.20833,
+     "operator_stated_cause": "Mechanical (planned)"
+    },
+    {
+     "unit": "T_DINO-3",
+     "start_utc": "2025-03-26T22:30:00Z",
+     "end_utc": "2026-03-20T15:00:00Z",
+     "days": 358.6875,
+     "operator_stated_cause": "Mechanical (planned)"
+    },
+    {
+     "unit": "T_DINO-1",
+     "start_utc": "2025-03-31T19:00:00Z",
+     "end_utc": "2025-08-14T16:30:00Z",
+     "days": 135.89583,
+     "operator_stated_cause": "Mechanical (planned)"
+    },
+    {
+     "unit": "T_DINO-2",
+     "start_utc": "2025-03-31T19:00:00Z",
+     "end_utc": "2025-08-15T19:00:00Z",
+     "days": 137.0,
+     "operator_stated_cause": "Mechanical (planned)"
+    },
+    {
+     "unit": "T_DINO-4",
+     "start_utc": "2025-03-31T19:00:00Z",
+     "end_utc": "2026-03-10T11:00:00Z",
+     "days": 343.66667,
+     "operator_stated_cause": "Mechanical (planned)"
+    },
+    {
+     "unit": "T_DINO-5",
+     "start_utc": "2026-01-07T18:30:00Z",
+     "end_utc": "2026-02-19T22:30:00Z",
+     "days": 43.16667,
+     "operator_stated_cause": "Mechanical (planned)"
+    },
+    {
+     "unit": "T_DINO-6",
+     "start_utc": "2026-03-02T07:30:00Z",
+     "end_utc": "2026-11-24T15:30:00Z",
+     "days": 267.33333,
+     "operator_stated_cause": "Overhaul (planned)"
+    },
+    {
+     "unit": "T_DINO-1",
+     "start_utc": "2026-03-31T06:30:00Z",
+     "end_utc": "2026-10-23T16:30:00Z",
+     "days": 206.41667,
+     "operator_stated_cause": "Electrical (planned)"
+    },
+    {
+     "unit": "T_DINO-2",
+     "start_utc": "2026-03-31T06:30:00Z",
+     "end_utc": "2026-12-01T00:00:00Z",
+     "days": 244.72917,
+     "operator_stated_cause": "Electrical (planned)"
+    },
+    {
+     "unit": "T_DINO-1",
+     "start_utc": "2026-10-23T17:30:00Z",
+     "end_utc": "2026-12-01T00:00:00Z",
+     "days": 38.27083,
+     "operator_stated_cause": "Electrical (planned)"
+    }
+   ]
+  },
+  "backed_hours": {
+   "title": "Hours of declared power backed by stored energy",
+   "source": "inferred level",
+   "definition": "Inferred stored energy at 16:00 UTC divided by the declared output at that moment. `low` and `high` move the level by the band. `if_full_rating` divides by 1,728 MW instead, to separate the lake from the machines.",
+   "rows": [
+    {
+     "year": 2019,
+     "days_with_output_declared": 310,
+     "median_hours": 3.14771,
+     "median_hours_low": 2.37463,
+     "median_hours_high": 3.92585,
+     "share_of_days_under_2h": 0.04194,
+     "share_of_days_under_2h_low": 0.00645,
+     "share_of_days_under_2h_high": 0.3,
+     "share_of_days_under_4h": 0.81613,
+     "share_of_days_under_4h_low": 0.54194,
+     "share_of_days_under_4h_high": 0.93226,
+     "median_hours_if_full_rating": 2.9623
+    },
+    {
+     "year": 2020,
+     "days_with_output_declared": 365,
+     "median_hours": 3.46828,
+     "median_hours_low": 2.63776,
+     "median_hours_high": 4.27883,
+     "share_of_days_under_2h": 0.15068,
+     "share_of_days_under_2h_low": 0.0411,
+     "share_of_days_under_2h_high": 0.32329,
+     "share_of_days_under_4h": 0.63014,
+     "share_of_days_under_4h_low": 0.43014,
+     "share_of_days_under_4h_high": 0.85479,
+     "median_hours_if_full_rating": 2.89537
+    },
+    {
+     "year": 2021,
+     "days_with_output_declared": 364,
+     "median_hours": 4.03087,
+     "median_hours_low": 3.12712,
+     "median_hours_high": 5.00391,
+     "share_of_days_under_2h": 0.02473,
+     "share_of_days_under_2h_low": 0.0,
+     "share_of_days_under_2h_high": 0.17582,
+     "share_of_days_under_4h": 0.49176,
+     "share_of_days_under_4h_low": 0.21429,
+     "share_of_days_under_4h_high": 0.70604,
+     "median_hours_if_full_rating": 2.98992
+    },
+    {
+     "year": 2022,
+     "days_with_output_declared": 364,
+     "median_hours": 4.89474,
+     "median_hours_low": 3.80217,
+     "median_hours_high": 5.96224,
+     "share_of_days_under_2h": 0.01648,
+     "share_of_days_under_2h_low": 0.00275,
+     "share_of_days_under_2h_high": 0.09615,
+     "share_of_days_under_4h": 0.30769,
+     "share_of_days_under_4h_low": 0.11813,
+     "share_of_days_under_4h_high": 0.54396,
+     "median_hours_if_full_rating": 3.22623
+    },
+    {
+     "year": 2023,
+     "days_with_output_declared": 246,
+     "median_hours": 5.51397,
+     "median_hours_low": 4.38575,
+     "median_hours_high": 6.66013,
+     "share_of_days_under_2h": 0.02033,
+     "share_of_days_under_2h_low": 0.0,
+     "share_of_days_under_2h_high": 0.08943,
+     "share_of_days_under_4h": 0.23171,
+     "share_of_days_under_4h_low": 0.0813,
+     "share_of_days_under_4h_high": 0.42683,
+     "median_hours_if_full_rating": 3.31855
+    },
+    {
+     "year": 2024,
+     "days_with_output_declared": 366,
+     "median_hours": 5.33615,
+     "median_hours_low": 4.24425,
+     "median_hours_high": 6.45198,
+     "share_of_days_under_2h": 0.01366,
+     "share_of_days_under_2h_low": 0.0,
+     "share_of_days_under_2h_high": 0.10383,
+     "share_of_days_under_4h": 0.2541,
+     "share_of_days_under_4h_low": 0.06557,
+     "share_of_days_under_4h_high": 0.46995,
+     "median_hours_if_full_rating": 3.23626
+    },
+    {
+     "year": 2025,
+     "days_with_output_declared": 229,
+     "median_hours": 6.0582,
+     "median_hours_low": 4.85277,
+     "median_hours_high": 7.27915,
+     "share_of_days_under_2h": 0.02183,
+     "share_of_days_under_2h_low": 0.00437,
+     "share_of_days_under_2h_high": 0.11354,
+     "share_of_days_under_4h": 0.20961,
+     "share_of_days_under_4h_low": 0.08734,
+     "share_of_days_under_4h_high": 0.35808,
+     "median_hours_if_full_rating": 3.4727
+    },
+    {
+     "year": 2026,
+     "days_with_output_declared": 299,
+     "median_hours": 6.88704,
+     "median_hours_low": 5.50893,
+     "median_hours_high": 8.2089,
+     "share_of_days_under_2h": 0.01338,
+     "share_of_days_under_2h_low": 0.00669,
+     "share_of_days_under_2h_high": 0.11371,
+     "share_of_days_under_4h": 0.15719,
+     "share_of_days_under_4h_low": 0.06689,
+     "share_of_days_under_4h_high": 0.29766,
+     "median_hours_if_full_rating": 3.48779
+    }
+   ]
+  },
+  "time_at_level": {
+   "title": "Time spent at each level",
+   "source": "inferred level",
+   "definition": "Share of half hours in each fifth of the published range. `low` and `high` move the level by the band. Daily swing is the day's highest level less its lowest.",
+   "rows": [
+    {
+     "year": 2019,
+     "share_0_to_20": 0.05898,
+     "share_20_to_40": 0.23093,
+     "share_40_to_60": 0.38447,
+     "share_60_to_80": 0.27653,
+     "share_80_to_100": 0.04909,
+     "share_under_20_low": 0.0037,
+     "share_under_20_high": 0.18648,
+     "share_over_80_low": 0.00666,
+     "share_over_80_high": 0.21352,
+     "median_daily_swing_mwh": 3621.5
+    },
+    {
+     "year": 2020,
+     "share_0_to_20": 0.09734,
+     "share_20_to_40": 0.26383,
+     "share_40_to_60": 0.33259,
+     "share_60_to_80": 0.23076,
+     "share_80_to_100": 0.07548,
+     "share_under_20_low": 0.01679,
+     "share_under_20_high": 0.25848,
+     "share_over_80_low": 0.01429,
+     "share_over_80_high": 0.20759,
+     "median_daily_swing_mwh": 3139.175
+    },
+    {
+     "year": 2021,
+     "share_0_to_20": 0.09269,
+     "share_20_to_40": 0.23151,
+     "share_40_to_60": 0.33545,
+     "share_60_to_80": 0.20828,
+     "share_80_to_100": 0.13208,
+     "share_under_20_low": 0.02203,
+     "share_under_20_high": 0.22997,
+     "share_over_80_low": 0.03881,
+     "share_over_80_high": 0.24686,
+     "median_daily_swing_mwh": 3772.0125
+    },
+    {
+     "year": 2022,
+     "share_0_to_20": 0.08242,
+     "share_20_to_40": 0.20251,
+     "share_40_to_60": 0.31421,
+     "share_60_to_80": 0.27106,
+     "share_80_to_100": 0.12979,
+     "share_under_20_low": 0.01142,
+     "share_under_20_high": 0.19932,
+     "share_over_80_low": 0.02831,
+     "share_over_80_high": 0.28505,
+     "median_daily_swing_mwh": 3640.575
+    },
+    {
+     "year": 2023,
+     "share_0_to_20": 0.04886,
+     "share_20_to_40": 0.11301,
+     "share_40_to_60": 0.19178,
+     "share_60_to_80": 0.18887,
+     "share_80_to_100": 0.45748,
+     "share_under_20_low": 0.00999,
+     "share_under_20_high": 0.10833,
+     "share_over_80_low": 0.02169,
+     "share_over_80_high": 0.57123,
+     "median_daily_swing_mwh": 2662.875
+    },
+    {
+     "year": 2024,
+     "share_0_to_20": 0.07702,
+     "share_20_to_40": 0.21733,
+     "share_40_to_60": 0.30487,
+     "share_60_to_80": 0.24579,
+     "share_80_to_100": 0.155,
+     "share_under_20_low": 0.01941,
+     "share_under_20_high": 0.20685,
+     "share_over_80_low": 0.04679,
+     "share_over_80_high": 0.29759,
+     "median_daily_swing_mwh": 3218.88125
+    },
+    {
+     "year": 2025,
+     "share_0_to_20": 0.42546,
+     "share_20_to_40": 0.11553,
+     "share_40_to_60": 0.18213,
+     "share_60_to_80": 0.16912,
+     "share_80_to_100": 0.10776,
+     "share_under_20_low": 0.02015,
+     "share_under_20_high": 0.48647,
+     "share_over_80_low": 0.0286,
+     "share_over_80_high": 0.21941,
+     "median_daily_swing_mwh": 2018.325
+    },
+    {
+     "year": 2026,
+     "share_0_to_20": 0.11727,
+     "share_20_to_40": 0.20263,
+     "share_40_to_60": 0.28932,
+     "share_60_to_80": 0.25469,
+     "share_80_to_100": 0.13609,
+     "share_under_20_low": 0.03143,
+     "share_under_20_high": 0.22939,
+     "share_over_80_low": 0.03791,
+     "share_over_80_high": 0.29294,
+     "median_daily_swing_mwh": 3205.9875
+    }
+   ]
+  }
+ }
+}

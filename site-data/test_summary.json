@@ -1,0 +1,129 @@
+{
+ "claim": "The level rebuilt from the public meter tracks the upper lake's area in satellite images from years never used to build it.",
+ "test": {
+  "date": "2026-12-26",
+  "runs": 1,
+  "images": 41,
+  "distinct_lake_states": 34,
+  "minimum_images": 40,
+  "years": "2021 to 2026",
+  "r": 0.9025,
+  "r_interval_95": [
+   0.771,
+   0.9743
+  ],
+  "r_interval_95_one_image_per_lake_state": [
+   0.727,
+   0.988
+  ],
+  "bar": {
+   "r": 0.85,
+   "lower_end": 0.75
+  },
+  "passed": true,
+  "passes_if_each_lake_state_counts_once": false
+ },
+ "methods": [
+  {
+   "key": "clip75_twoway",
+   "name": "Plain 75% balance, both ways (used by this tool)",
+   "r": 0.9223,
+   "r_interval_95": [
+    0.8062,
+    0.9824
+   ],
+   "error_ha": 1.084
+  },
+  {
+   "key": "gauge_hindsight",
+   "name": "Filter, the version tested",
+   "r": 0.9025,
+   "r_interval_95": [
+    0.771,
+    0.9743
+   ],
+   "error_ha": 1.391
+  },
+  {
+   "key": "clip75",
+   "name": "Plain 75% balance, one way",
+   "r": 0.8855,
+   "r_interval_95": [
+    0.774,
+    0.9592
+   ],
+   "error_ha": 1.385
+  },
+  {
+   "key": "detrend30d",
+   "name": "Net pumping less its 30-day average",
+   "r": 0.7138,
+   "r_interval_95": [
+    0.4842,
+    0.8898
+   ],
+   "error_ha": 2.31
+  },
+  {
+   "key": "net48",
+   "name": "Net pumping over 48 hours",
+   "r": 0.5192,
+   "r_interval_95": [
+    0.2936,
+    0.6962
+   ],
+   "error_ha": 2.627
+  },
+  {
+   "key": "constant",
+   "name": "Always the average",
+   "r": null,
+   "r_interval_95": null,
+   "error_ha": 2.883
+  }
+ ],
+ "other_lakes": [
+  {
+   "plant": "Ffestiniog",
+   "images": 105,
+   "r": 0.759,
+   "r_net_pumping": 0.7792,
+   "verdict": "met its bar of 0.70, but simple net pumping did as well and the energy scale was wrong"
+  },
+  {
+   "plant": "Cruachan",
+   "images": 99,
+   "r": 0.1246,
+   "verdict": "failed"
+  },
+  {
+   "plant": "Foyers",
+   "images": 0,
+   "r": null,
+   "verdict": "not tested"
+  }
+ ],
+ "band": {
+  "half_width_mwh": 1200.0,
+  "target_coverage": 0.9,
+  "images": 41,
+  "images_inside": 38,
+  "lake_states": 34,
+  "lake_states_inside": 32,
+  "largest_miss_mwh": 4090,
+  "curve_mwh_from_ha": [
+   -0.5091896611197726,
+   732.6265041090948,
+   -11308.61577200062
+  ],
+  "covers": "All but one of the 41 images fall between March and October, late morning. Winter is untested.",
+  "leaves_out": "Any error in the published 9.1 GWh itself, which would stretch every level by the same share."
+ },
+ "caveats": [
+  "Eight of the 41 images show one 118-day shutdown, so there are 34 distinct lake states. Counted that way the interval's lower end, 0.73, misses the 0.75 bar.",
+  "A plain two-way 75% balance did slightly better (0.92) than the filter that was tested (0.90).",
+  "It met its bar at Ffestiniog, but simple net pumping did as well. It failed at Cruachan.",
+  "Winter is untested by satellite.",
+  "The level did not improve forecasts of output, pumping or price."
+ ]
+}

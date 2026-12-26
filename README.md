@@ -1,22 +1,88 @@
 # Reservoir Gauge
-How full is Britain's largest pumped-storage plant? This reconstructs the energy in Dinorwig's upper lake from its public electricity meter, then checks it against the lake's area in Sentinel-2 images.
+**The finding.** The energy stored in Dinorwig, Britain's largest pumped-storage plant, can be rebuilt from its public electricity meter with a one-line energy balance: on 41 satellite images from 2021 to 2026 that were never used to build it, the rebuilt level tracked the area of the lake with a correlation of 0.92. That is a narrow result, because eight of those images show one long shutdown (34 distinct lake states, too few for the test's own bar), the tested version was a more complex filter that did slightly worse (0.90), the method failed at one of two other lakes and was no better than simple net pumping at the second, and winter is untested.
 
-**Result: passed its one frozen test, by a thin margin.** On 41 satellite images from 2021 to 2026, never used to build it, the reconstructed level matched lake area at r 0.90 (95% interval 0.77 to 0.97), with error 47% below the best simple baseline.
+It did not help forecast output, pumping or price. Nobody in the industry has been asked whether it is useful.
 
-Read this too: eight images show one long shutdown, so there are 34 distinct lake states, under the test's own minimum of 40. A plain clipped energy balance did better (r 0.92) than the filter tested here. The method failed at Cruachan. Winter is untested. No trading value was found.
+- [Asset report on Dinorwig, 2019 to 2026](ASSET_REPORT.md), with a benchmark against the other three British plants
+- [Data and images for reuse](site-data/SCHEMA.md)
+- [Test result in full](RESULT.md) and [everything explored on the way](RESEARCH_LEDGER.md), with a [log of the later work](report/LOG.md)
 
-- [Result in full](RESULT.md)
-- [Frozen test and pass rule](CANDIDATE.md)
-- [Changes made in review, before the test](CHANGES_BEFORE_UNSEALING.md)
-- [Everything explored](RESEARCH_LEDGER.md)
-- [Which decisions it could serve](INDUSTRY_USE.md)
+## Quick start
+Python 3.11 or later. No account or key.
+
+```
+git clone https://github.com/FishMan2341/reservoir-gauge
+cd reservoir-gauge
+pip install .
+reservoir-gauge plants
+reservoir-gauge level dinorwig --start 2024-01-01 --end 2024-06-01
+reservoir-gauge report dinorwig --start 2024-01-01 --end 2025-01-01 --out my-report
+```
+
+| Command | What it does |
+|---|---|
+| `plants` | Lists the four plants and whether the method works at each |
+| `fetch PLANT` | Downloads the data and stops. Interrupted downloads resume |
+| `level PLANT` | Prints the stored energy, or writes it with `--out level.csv` (`--every day` for one row a day) |
+| `report PLANT` | Prints the asset report, or writes Markdown, JSON and one CSV per table with `--out FOLDER` |
+
+The first run downloads from Elexon one month at a time. Later runs use the copy in `~/.cache/reservoir-gauge` (change it with `--cache`). Elexon publishes the meter about a week late.
+
+At Ffestiniog, Cruachan and Foyers `report` gives only what public filings show, and `level` refuses:
+
+```
+$ reservoir-gauge level cruachan --start 2024-01-01 --end 2024-06-01
+error: No stored-energy level for Cruachan. Failed its test (r 0.13). ...
+```
+
+`--unvalidated --storage-mwh N` shows the raw balance anyway. Every row is then marked UNVALIDATED and has no error band.
+
+## Method
+1. Take each unit's half-hourly metered energy. Leave out draws under 10 MWh, when machines spin in air without pumping.
+2. Walk forward: `level = level + 0.75 × pumping − output`, held between 0 and 9,100 MWh. The limits matter. Each time the lake fills or empties, past error is wiped.
+3. Walk backward the same way, and average the two.
+
+This is the plain balance, not the filter that was tested. It is the default because it did better on the same images, has nothing fitted, and can be checked by hand. That choice was made after seeing the test.
+
+**Error band: ±1,200 MWh.** The satellite area is turned into energy with a curve fitted to 23 images from 2019 and 2020. The band is the smallest that would hold 90% of unseen images, and it holds 38 of 41. The largest miss was 4,090 MWh, on an image where mountain shadow was counted as water. The band does not cover an error in the published 9.1 GWh, which would stretch every level by the same share.
+
+## Results against simple alternatives
+Same 41 unseen images of Dinorwig's upper lake.
+
+| Estimate | Correlation with lake area (95% interval) | Error, hectares |
+|---|---|---:|
+| **Plain 75% balance, both ways (this tool)** | **0.92** (0.81 to 0.98) | **1.08** |
+| Filter, the version the test was written for | 0.90 (0.77 to 0.97) | 1.39 |
+| Plain 75% balance, one way | 0.89 (0.77 to 0.96) | 1.38 |
+| Net pumping less its 30-day average | 0.71 (0.48 to 0.89) | 2.31 |
+| Net pumping over 48 hours | 0.52 (0.29 to 0.70) | 2.63 |
+| Always the average | | 2.88 |
+
+| Other lake | Images | Correlation | Outcome |
+|---|---:|---:|---|
+| Ffestiniog | 105 | 0.76 | Met its bar of 0.70, but net pumping did as well (0.78) and the energy scale was wrong |
+| Cruachan | 99 | 0.13 | Failed. Rain fills the lake and the meter cannot see it |
+| Foyers | 0 | | Not tested |
+
+## Limits
+- **34 lake states, not 41.** Eight images show the same 118-day shutdown. Counted once, the lower end of the filter's interval is 0.73, under the bar of 0.75.
+- **Winter is untested.** One of the 41 images falls between November and February.
+- **History, not live.** The two-way walk uses later data, and the meter arrives about a week late. Rows near the two ends of a window are marked `settled = False`.
+- **Rain and seepage are ignored.** During the 2023 shutdown the lake grew slowly while the meter stood still.
+- **The energy scale is taken from published figures.** One trade source gives 10.4 GWh, not 9.1.
 
 ## Prior work
-Not new: rebuilding stored energy from public output data with efficiency and clipping, done for Australian batteries and checked against published charge ([arXiv 2607.13002](https://arxiv.org/html/2607.13002)) and shown as inferred charge by [NEMPulse](https://nempulse.com.au/glossary/rte). Using lake area as a stand-in for storage ([example](https://doi.org/10.3390/rs14081860)). Estimating GB pumped-storage capacity from schedules ([arXiv 2506.04107](https://arxiv.org/pdf/2506.04107)).
-Not found in about ten searches: a stored-energy history of a pumped-storage plant from its public meter, checked against its upper lake from space. Private vendors may have one.
+Rebuilding stored energy from public output data is not new. It has been done for Australian batteries and checked against published charge ([arXiv 2607.13002](https://arxiv.org/html/2607.13002)), and [NEMPulse](https://nempulse.com.au/glossary/rte) shows inferred charge. Lake area has long stood in for storage ([example](https://doi.org/10.3390/rs14081860)). British pumped-storage capacity has been estimated from schedules ([arXiv 2506.04107](https://arxiv.org/pdf/2506.04107)). About ten searches found no public stored-energy history of a pumped-storage plant built from its meter and checked against its upper lake from space. Private vendors may have one.
 
-## Rebuild
-Python 3.11, `pip install -r requirements.txt`. Raw data are not included. `code/fetch_meter.py`, `fetch_sched.py`, `fetch_mel.py`, `fetch_scl.py` and `fetch_bands.py` download them without an account. `data/INPUT_SHA256.txt` lists the hashes of the discovery inputs. `code/discovery/` holds exploratory scripts, kept as a record. Tests: `code/test_all.py --rehearse`.
+## Who did this
+AI agents (Claude, by Anthropic) did the research, the coding and the writing, directed by the repository's owner. No hydropower engineer or analyst has reviewed it.
 
-## Data
-Contains BMRS data © Elexon Limited copyright and database right 2026 ([licence](https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/)). Contains modified Copernicus Sentinel data 2019 to 2026. Code: MIT.
+## Rebuild and test
+`pip install -e ".[dev]"` then `pytest`. The frozen test that produced the result is in `code/`, with its [rule](CANDIDATE.md), its [output](out/confirm_run_output.txt) and [checks made afterwards](posthoc). It needs `requirements.txt` and raw data, which `code/fetch_*.py` download. The asset report's tables come from `report/build_site_data.py`.
+
+## Credits
+- Contains BMRS data © Elexon Limited copyright and database right 2026. [Licence](https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/).
+- Contains modified Copernicus Sentinel data 2019 to 2026. [Terms](https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice).
+- Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) (DUKES 2026).
+
+The MIT licence covers the code only. Data and images stay under the terms above.

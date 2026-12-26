@@ -1,0 +1,495 @@
+{
+ "plant": "Foyers",
+ "status": "untested",
+ "status_note": "Never tested. The upper lake is a natural loch with its own inflow.",
+ "start": "2019-02-01",
+ "end": "2026-12-01",
+ "rated_mw": 300,
+ "storage_mwh": null,
+ "band": null,
+ "tables": {
+  "operation": {
+   "title": "Energy, efficiency and use",
+   "source": "public filings",
+   "definition": "Output and pumping are metered at the grid connection. Pumping leaves out draws under 10 MWh per unit per half hour (machines spinning in air); the `all_draw` efficiency counts them. Output over pumping is NOT an efficiency here: rain also fills the upper lake. Load factor is output over 300 MW held through every half hour covered. A start is one unit going from not generating (or not pumping) to doing so between half hours.",
+   "rows": [
+    {
+     "year": 2019,
+     "days_covered": 334.0,
+     "output_gwh": 180.71385,
+     "pumping_gwh": 214.3054,
+     "output_over_pumping": 0.84325,
+     "load_factor": 0.07515,
+     "highest_output_mw": 296.7,
+     "share_of_time_generating": 0.16891,
+     "share_of_time_pumping": 0.14733,
+     "generating_starts_per_unit_per_year": 545.68787,
+     "pumping_starts_per_unit_per_year": 191.3735,
+     "half_hours_with_missing_readings": 0
+    },
+    {
+     "year": 2020,
+     "days_covered": 366.0,
+     "output_gwh": 165.8667,
+     "pumping_gwh": 194.11375,
+     "output_over_pumping": 0.85448,
+     "load_factor": 0.06294,
+     "highest_output_mw": 298.4,
+     "share_of_time_generating": 0.15984,
+     "share_of_time_pumping": 0.12301,
+     "generating_starts_per_unit_per_year": 464.54611,
+     "pumping_starts_per_unit_per_year": 150.1916,
+     "half_hours_with_missing_readings": 48
+    },
+    {
+     "year": 2021,
+     "days_covered": 365.0,
+     "output_gwh": 233.67615,
+     "pumping_gwh": 243.8309,
+     "output_over_pumping": 0.95835,
+     "load_factor": 0.08892,
+     "highest_output_mw": 304.5,
+     "share_of_time_generating": 0.21244,
+     "share_of_time_pumping": 0.16952,
+     "generating_starts_per_unit_per_year": 640.9387,
+     "pumping_starts_per_unit_per_year": 234.66062,
+     "half_hours_with_missing_readings": 0
+    },
+    {
+     "year": 2022,
+     "days_covered": 365.0,
+     "output_gwh": 291.18225,
+     "pumping_gwh": 335.72815,
+     "output_over_pumping": 0.86732,
+     "load_factor": 0.1108,
+     "highest_output_mw": 296.7,
+     "share_of_time_generating": 0.22945,
+     "share_of_time_pumping": 0.21341,
+     "generating_starts_per_unit_per_year": 572.89212,
+     "pumping_starts_per_unit_per_year": 287.19658,
+     "half_hours_with_missing_readings": 0
+    },
+    {
+     "year": 2023,
+     "days_covered": 365.0,
+     "output_gwh": 349.2348,
+     "pumping_gwh": 393.50815,
+     "output_over_pumping": 0.88749,
+     "load_factor": 0.13289,
+     "highest_output_mw": 296.7,
+     "share_of_time_generating": 0.27614,
+     "share_of_time_pumping": 0.23796,
+     "generating_starts_per_unit_per_year": 615.42123,
+     "pumping_starts_per_unit_per_year": 314.21507,
+     "half_hours_with_missing_readings": 0
+    },
+    {
+     "year": 2024,
+     "days_covered": 366.0,
+     "output_gwh": 353.54665,
+     "pumping_gwh": 387.0976,
+     "output_over_pumping": 0.91333,
+     "load_factor": 0.13416,
+     "highest_output_mw": 296.7,
+     "share_of_time_generating": 0.24602,
+     "share_of_time_pumping": 0.22023,
+     "generating_starts_per_unit_per_year": 509.45389,
+     "pumping_starts_per_unit_per_year": 248.48975,
+     "half_hours_with_missing_readings": 0
+    },
+    {
+     "year": 2025,
+     "days_covered": 365.0,
+     "output_gwh": 300.4935,
+     "pumping_gwh": 350.2422,
+     "output_over_pumping": 0.85796,
+     "load_factor": 0.11434,
+     "highest_output_mw": 296.6,
+     "share_of_time_generating": 0.21045,
+     "share_of_time_pumping": 0.21598,
+     "generating_starts_per_unit_per_year": 370.75377,
+     "pumping_starts_per_unit_per_year": 206.1411,
+     "half_hours_with_missing_readings": 0
+    },
+    {
+     "year": 2026,
+     "days_covered": 334.0,
+     "output_gwh": 248.65769,
+     "pumping_gwh": 299.3571,
+     "output_over_pumping": 0.83064,
+     "load_factor": 0.1034,
+     "highest_output_mw": 298.6,
+     "share_of_time_generating": 0.18426,
+     "share_of_time_pumping": 0.19742,
+     "generating_starts_per_unit_per_year": 330.25599,
+     "pumping_starts_per_unit_per_year": 189.18638,
+     "half_hours_with_missing_readings": 0
+    }
+   ]
+  },
+  "declared": {
+   "title": "Declared power",
+   "source": "public filings",
+   "definition": "The sum over units of the maximum output each declared it could deliver (Elexon MELS), latest submission in force, averaged over all half hours and at 16:00 UTC. The share is of 300 MW.",
+   "rows": [
+    {
+     "year": 2019,
+     "declared_mw_mean": 231.16143,
+     "declared_mw_mean_1600": 231.3024,
+     "declared_mw_highest": 300.0,
+     "declared_share_of_rating": 0.77054,
+     "units_at_zero_mean": 0.45858,
+     "share_of_time_all_units_at_zero": 0.2253
+    },
+    {
+     "year": 2020,
+     "declared_mw_mean": 152.12261,
+     "declared_mw_mean_1600": 153.68852,
+     "declared_mw_highest": 300.0,
+     "declared_share_of_rating": 0.50708,
+     "units_at_zero_mean": 0.98526,
+     "share_of_time_all_units_at_zero": 0.32633
+    },
+    {
+     "year": 2021,
+     "declared_mw_mean": 265.83927,
+     "declared_mw_mean_1600": 265.46849,
+     "declared_mw_highest": 306.0,
+     "declared_share_of_rating": 0.88613,
+     "units_at_zero_mean": 0.22774,
+     "share_of_time_all_units_at_zero": 0.02711
+    },
+    {
+     "year": 2022,
+     "declared_mw_mean": 281.23402,
+     "declared_mw_mean_1600": 281.50685,
+     "declared_mw_highest": 300.0,
+     "declared_share_of_rating": 0.93745,
+     "units_at_zero_mean": 0.125,
+     "share_of_time_all_units_at_zero": 0.02414
+    },
+    {
+     "year": 2023,
+     "declared_mw_mean": 256.24144,
+     "declared_mw_mean_1600": 257.67123,
+     "declared_mw_highest": 300.0,
+     "declared_share_of_rating": 0.85414,
+     "units_at_zero_mean": 0.29172,
+     "share_of_time_all_units_at_zero": 0.04053
+    },
+    {
+     "year": 2024,
+     "declared_mw_mean": 266.42816,
+     "declared_mw_mean_1600": 266.80328,
+     "declared_mw_highest": 300.0,
+     "declared_share_of_rating": 0.88809,
+     "units_at_zero_mean": 0.22353,
+     "share_of_time_all_units_at_zero": 0.06609
+    },
+    {
+     "year": 2025,
+     "declared_mw_mean": 241.80936,
+     "declared_mw_mean_1600": 244.10959,
+     "declared_mw_highest": 300.0,
+     "declared_share_of_rating": 0.80603,
+     "units_at_zero_mean": 0.38739,
+     "share_of_time_all_units_at_zero": 0.08196
+    },
+    {
+     "year": 2026,
+     "declared_mw_mean": 241.19573,
+     "declared_mw_mean_1600": 241.61677,
+     "declared_mw_highest": 300.0,
+     "declared_share_of_rating": 0.80399,
+     "units_at_zero_mean": 0.39203,
+     "share_of_time_all_units_at_zero": 0.12113
+    }
+   ]
+  },
+  "unit_availability": {
+   "title": "Time each unit was available",
+   "source": "public filings",
+   "definition": "Share of half hours in which the unit declared a maximum output above zero, at any size. This is the definition used in Arup's 2026 note for Ofgem. It is not Ofgem's licence measure, which counts partial output and pumping too.",
+   "rows": [
+    {
+     "year": 2019,
+     "share_available_FOYE-1": 0.77264,
+     "share_available_FOYE-2": 0.76877,
+     "share_available_mean_of_units": 0.77071
+    },
+    {
+     "year": 2020,
+     "share_available_FOYE-1": 0.3483,
+     "share_available_FOYE-2": 0.66644,
+     "share_available_mean_of_units": 0.50737
+    },
+    {
+     "year": 2021,
+     "share_available_FOYE-1": 0.89184,
+     "share_available_FOYE-2": 0.88042,
+     "share_available_mean_of_units": 0.88613
+    },
+    {
+     "year": 2022,
+     "share_available_FOYE-1": 0.94366,
+     "share_available_FOYE-2": 0.93134,
+     "share_available_mean_of_units": 0.9375
+    },
+    {
+     "year": 2023,
+     "share_available_FOYE-1": 0.9133,
+     "share_available_FOYE-2": 0.79498,
+     "share_available_mean_of_units": 0.85414
+    },
+    {
+     "year": 2024,
+     "share_available_FOYE-1": 0.86817,
+     "share_available_FOYE-2": 0.9083,
+     "share_available_mean_of_units": 0.88823
+    },
+    {
+     "year": 2025,
+     "share_available_FOYE-1": 0.85805,
+     "share_available_FOYE-2": 0.75457,
+     "share_available_mean_of_units": 0.80631
+    },
+    {
+     "year": 2026,
+     "share_available_FOYE-1": 0.8362,
+     "share_available_FOYE-2": 0.77177,
+     "share_available_mean_of_units": 0.80399
+    }
+   ]
+  },
+  "standstills": {
+   "title": "Station standstills of three days or more",
+   "source": "public filings",
+   "definition": "No unit pumped or generated. Readings Elexon does not hold count as no flow and are counted in the last column.",
+   "rows": [
+    {
+     "start_utc": "2019-10-31T20:30:00Z",
+     "end_utc": "2020-04-20T12:30:00Z",
+     "days": 171.66667,
+     "half_hours_without_readings": 48
+    },
+    {
+     "start_utc": "2021-08-22T09:30:00Z",
+     "end_utc": "2021-08-30T15:00:00Z",
+     "days": 8.22917,
+     "half_hours_without_readings": 0
+    },
+    {
+     "start_utc": "2022-08-26T05:00:00Z",
+     "end_utc": "2022-09-02T14:30:00Z",
+     "days": 7.39583,
+     "half_hours_without_readings": 0
+    },
+    {
+     "start_utc": "2023-08-25T04:30:00Z",
+     "end_utc": "2023-09-01T17:30:00Z",
+     "days": 7.54167,
+     "half_hours_without_readings": 0
+    },
+    {
+     "start_utc": "2023-10-03T19:30:00Z",
+     "end_utc": "2023-10-08T14:00:00Z",
+     "days": 4.77083,
+     "half_hours_without_readings": 0
+    },
+    {
+     "start_utc": "2024-08-22T23:00:00Z",
+     "end_utc": "2024-09-03T14:00:00Z",
+     "days": 11.625,
+     "half_hours_without_readings": 0
+    },
+    {
+     "start_utc": "2024-09-06T11:00:00Z",
+     "end_utc": "2024-09-12T12:30:00Z",
+     "days": 6.0625,
+     "half_hours_without_readings": 0
+    },
+    {
+     "start_utc": "2025-04-22T08:30:00Z",
+     "end_utc": "2025-05-01T15:00:00Z",
+     "days": 9.27083,
+     "half_hours_without_readings": 0
+    },
+    {
+     "start_utc": "2025-05-01T16:00:00Z",
+     "end_utc": "2025-05-04T16:30:00Z",
+     "days": 3.02083,
+     "half_hours_without_readings": 0
+    },
+    {
+     "start_utc": "2025-05-05T07:00:00Z",
+     "end_utc": "2025-05-13T08:30:00Z",
+     "days": 8.0625,
+     "half_hours_without_readings": 0
+    },
+    {
+     "start_utc": "2025-08-25T17:00:00Z",
+     "end_utc": "2025-09-02T12:30:00Z",
+     "days": 7.8125,
+     "half_hours_without_readings": 0
+    },
+    {
+     "start_utc": "2026-01-01T02:30:00Z",
+     "end_utc": "2026-01-05T10:30:00Z",
+     "days": 4.33333,
+     "half_hours_without_readings": 0
+    },
+    {
+     "start_utc": "2026-01-24T09:00:00Z",
+     "end_utc": "2026-01-28T11:00:00Z",
+     "days": 4.08333,
+     "half_hours_without_readings": 0
+    },
+    {
+     "start_utc": "2026-08-16T19:00:00Z",
+     "end_utc": "2026-09-21T14:30:00Z",
+     "days": 35.8125,
+     "half_hours_without_readings": 0
+    },
+    {
+     "start_utc": "2026-10-08T10:30:00Z",
+     "end_utc": "2026-10-11T21:00:00Z",
+     "days": 3.4375,
+     "half_hours_without_readings": 0
+    }
+   ]
+  },
+  "unit_outages": {
+   "title": "Units declared at zero for 14 days or more",
+   "source": "public filings",
+   "definition": "Unbroken spells in which a unit declared a maximum output of zero. The cause is the operator's own wording in its outage notices (REMIT).",
+   "rows": [
+    {
+     "unit": "T_FOYE-2",
+     "start_utc": "2019-10-31T12:00:00Z",
+     "end_utc": "2020-04-17T13:30:00Z",
+     "days": 169.0625,
+     "operator_stated_cause": "B19 (planned)"
+    },
+    {
+     "unit": "T_FOYE-1",
+     "start_utc": "2019-10-31T20:00:00Z",
+     "end_utc": "2020-08-11T11:00:00Z",
+     "days": 284.625,
+     "operator_stated_cause": "B19 (planned)"
+    },
+    {
+     "unit": "T_FOYE-1",
+     "start_utc": "2021-07-26T07:00:00Z",
+     "end_utc": "2021-08-30T15:00:00Z",
+     "days": 35.33333,
+     "operator_stated_cause": "B19 (planned)"
+    },
+    {
+     "unit": "T_FOYE-2",
+     "start_utc": "2021-08-22T10:30:00Z",
+     "end_utc": "2021-09-30T11:30:00Z",
+     "days": 39.04167,
+     "operator_stated_cause": "B19 (planned)"
+    },
+    {
+     "unit": "T_FOYE-1",
+     "start_utc": "2022-08-15T06:30:00Z",
+     "end_utc": "2022-09-02T15:30:00Z",
+     "days": 18.375,
+     "operator_stated_cause": "B19 (planned)"
+    },
+    {
+     "unit": "T_FOYE-2",
+     "start_utc": "2022-08-25T22:30:00Z",
+     "end_utc": "2022-09-14T14:00:00Z",
+     "days": 19.64583,
+     "operator_stated_cause": "B19 (planned)"
+    },
+    {
+     "unit": "T_FOYE-1",
+     "start_utc": "2023-08-14T06:30:00Z",
+     "end_utc": "2023-09-01T17:30:00Z",
+     "days": 18.45833,
+     "operator_stated_cause": "B19 (planned)"
+    },
+    {
+     "unit": "T_FOYE-2",
+     "start_utc": "2023-08-25T06:30:00Z",
+     "end_utc": "2023-09-27T17:00:00Z",
+     "days": 33.4375,
+     "operator_stated_cause": "B19 (planned)"
+    },
+    {
+     "unit": "T_FOYE-2",
+     "start_utc": "2023-09-27T22:30:00Z",
+     "end_utc": "2023-11-03T08:30:00Z",
+     "days": 36.41667,
+     "operator_stated_cause": "B19 (planned)"
+    },
+    {
+     "unit": "T_FOYE-1",
+     "start_utc": "2024-08-12T06:30:00Z",
+     "end_utc": "2024-09-03T14:00:00Z",
+     "days": 22.3125,
+     "operator_stated_cause": "B19 (planned)"
+    },
+    {
+     "unit": "T_FOYE-2",
+     "start_utc": "2024-08-22T23:00:00Z",
+     "end_utc": "2024-09-17T15:30:00Z",
+     "days": 25.6875,
+     "operator_stated_cause": "B19 (planned)"
+    },
+    {
+     "unit": "T_FOYE-2",
+     "start_utc": "2025-04-22T16:30:00Z",
+     "end_utc": "2025-05-13T09:00:00Z",
+     "days": 20.6875,
+     "operator_stated_cause": "B20 (unplanned)"
+    },
+    {
+     "unit": "T_FOYE-2",
+     "start_utc": "2025-05-13T09:30:00Z",
+     "end_utc": "2025-05-29T09:00:00Z",
+     "days": 15.97917,
+     "operator_stated_cause": "B18 (planned)"
+    },
+    {
+     "unit": "T_FOYE-2",
+     "start_utc": "2025-06-02T10:30:00Z",
+     "end_utc": "2025-06-16T15:30:00Z",
+     "days": 14.20833,
+     "operator_stated_cause": "B19 (planned)"
+    },
+    {
+     "unit": "T_FOYE-1",
+     "start_utc": "2025-08-11T04:30:00Z",
+     "end_utc": "2025-09-02T10:30:00Z",
+     "days": 22.25,
+     "operator_stated_cause": "B19 (planned)"
+    },
+    {
+     "unit": "T_FOYE-2",
+     "start_utc": "2025-08-26T04:30:00Z",
+     "end_utc": "2025-09-15T13:30:00Z",
+     "days": 20.375,
+     "operator_stated_cause": "B19 (planned)"
+    },
+    {
+     "unit": "T_FOYE-2",
+     "start_utc": "2026-07-16T10:00:00Z",
+     "end_utc": "2026-09-21T18:30:00Z",
+     "days": 67.35417,
+     "operator_stated_cause": "B19 (planned); B18 (unplanned)"
+    },
+    {
+     "unit": "T_FOYE-1",
+     "start_utc": "2026-08-16T18:30:00Z",
+     "end_utc": "2026-09-28T10:30:00Z",
+     "days": 42.66667,
+     "operator_stated_cause": "B19 (planned)"
+    }
+   ]
+  }
+ }
+}
