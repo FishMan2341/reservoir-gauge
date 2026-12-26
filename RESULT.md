@@ -60,7 +60,7 @@ From `code/industry.py`. Dinorwig:
 | Time over 80% full | 6% | 7% | 13% | 13% | 45% | 15% | 11% | 15% |
 | Median daily swing, GWh | 3.7 | 3.1 | 3.8 | 3.6 | 2.7 | 3.3 | 2.0 | 3.2 |
 
-2019 starts in February, 2026 ends in November. The 2023 and 2025 range figures reflect the two standstills. Hours of storage rose because declared power fell, not because the lake grew: the station is being rebuilt. Over all 2,602 days with any declared power, stored energy covered under 4 hours on 41% and under 2 hours on 4%. Efficiency, cycles and declared power come straight from Elexon data. Only the storage-hours, range and swing rows need the gauge.
+2019 starts in February, 2026 ends in November. The 2023 and 2025 range figures reflect the two standstills. Hours of storage rose because declared power fell, not because the lake grew. Units were out of service, mostly for planned work. This is not a measure of the plant's condition. Over all 2,602 days with any declared power, stored energy covered under 4 hours on 41% and under 2 hours on 4%. Efficiency, cycles and declared power come straight from Elexon data. Only the storage-hours, range and swing rows need the gauge.
 
 Ffestiniog's yearly efficiency rose from 68% to 77% (2019 to 2025, 76% in 2026). Its other rows and all of Cruachan's are not usable, because the capacity rule failed there.
 

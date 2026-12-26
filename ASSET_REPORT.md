@@ -7,10 +7,10 @@ Every number is one of two kinds:
 
 ## Main findings
 1. **Efficiency held at 75%.** It stayed between 74.4% and 75.6% in all eight years. This is output over pumping. Counting all power drawn, including machines spinning ready to respond, it is 72%. *Measured.*
-2. **Declared power fell by more than half.** The plant declared 92% of its rating on average in 2019 and 36% in 2025, then 50% in 2026. *Measured.*
-3. **The fall is units out of service, not a change in reporting.** A unit that was available declared about 300 MW in every year. The operator's notices cover all 31 long outages, 29 of them planned. *Measured.* Some of them line up with work on the national grid's connection to the station, so this is not a measure of the plant's condition.
-4. **One unit was out for 1,230 days**, from September 2020 to January 2024. *Measured.*
-5. **The whole station stood still twice:** 118 days in 2023 and 136 days in 2025. *Measured.* The upper lake sat high the first time (rebuilt level 88% full, satellite 74% to 80%) and low the second (7%). *Inferred, give or take 13 points.*
+2. **Dinorwig declared 92% of its rating on average in 2019, 36% in 2025 and 50% in 2026 (to November).** Units were out of service, mostly for planned work. Some outages line up with National Grid's replacement of the station's grid connection, so this is not a measure of the plant's condition. *Measured.*
+3. **Units went out of service. They did not declare less.** A unit that was available declared about 300 MW in every year. The operator's notices cover all 31 long outages, 29 of them planned. *Measured.*
+4. **One unit was out for 1,230 days**, from September 2020 to January 2024. The notice calls it mechanical and unplanned. The 2023 works on that unit and its neighbour fell inside it. *Measured.*
+5. **The whole station stood still twice, during announced works:** 118 days in 2023 and 136 days in 2025. *Measured.* The upper lake sat high the first time (rebuilt level 88% full, satellite 74% to 80%) and low the second (7%). *Inferred, give or take 13 points.*
 6. **Stored energy covered about three hours at full rating**, at 16:00 on a median day, in every year (2.9 to 3.5). Hours at *declared* power rose from 3.1 to 6.9, because fewer units were available and not because more energy was stored. *Inferred.*
 7. **Across all four British plants, declared output in 2024 averaged 63% of rating.** Five of the sixteen units were out for at least three quarters of that year. This describes an old fleet in the middle of major works, not what a new plant would do. *Measured.* [Details](#what-the-availability-evidence-covers).
 
@@ -220,13 +220,13 @@ Most gaps are under 2%. Output in 2022 (+3.1%) and input in 2022 and 2025 (+3.8%
 | 13 May 2023 | "Forced outage to manage low lake levels" | 13% |
 | 13 Sep 2025 | Pumping barred: "Storage Capacity" | 83% |
 | 12 Nov 2025 | Pumping barred: "Storage Capacity" | 98% |
-| 19 Feb 2026 | Generating barred: "Storage Capacity" | 0.4% |
+| 19 Feb 2026 | Generating barred: "Storage Capacity" | at or near empty (0 to 14%) |
 
-Each level carries the band of 13 points either way, so the last one means "at or near empty", between 0% and 14%. On that day the operator published notices from 17:36 UTC that units 1, 2, 5 and 6 could not generate until 23:00. Units 3 and 4 were already out. "Barred" is this report's word for a notice that a unit had 0 MW available in that direction. The notices do not say which of the two lakes they mean.
+Each level carries the band of 13 points either way. On 19 February 2026 the operator published notices from 17:36 UTC that units 1, 2, 5 and 6 could not generate until 23:00. Units 3 and 4 were already out. "Barred" is this report's word for a notice that a unit had 0 MW available in that direction. The notices do not say which of the two lakes they mean.
 
 Moving the notices to other dates never scored as well. But this check came after the test, there are only six, two are a day apart, one was withdrawn, and three had been seen before the rule was written. A notice is not a measurement. Two fall in winter months, which is not enough to call winter tested.
 
-**Published ratings.** The 1,728 MW is in [Hansard, 1987](https://api.parliament.uk/historic-hansard/written-answers/1987/mar/18/dinorwig). Units have declared up to 1,800 MW together. The usual storage figure is 9.1 GWh, though the British Hydropower Association gives 10.4. If that were right, a full lake would hold 14% more than shown here.
+**Published ratings.** The 1,728 MW is in [Hansard, 1987](https://api.parliament.uk/historic-hansard/written-answers/1987/mar/18/dinorwig). Units have declared up to 1,800 MW together. The usual storage figure is 9.1 GWh. One [secondary source](https://chrisbond.substack.com/p/im-sorry-they-havent-a-clue) gives 10.4, and no primary source was found for it. If that were right, a full lake would hold 14% more than shown here.
 
 ## Benchmark: the other British plants
 *Measured.* Only what meters and declarations show, counted the same way everywhere. No stored energy is given for these plants, because the method failed or was no better than a simple rule there.
