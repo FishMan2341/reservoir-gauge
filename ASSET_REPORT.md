@@ -8,7 +8,7 @@ Every number is one of two kinds:
 ## Main findings
 1. **Efficiency held at 75%.** It stayed between 74.4% and 75.6% in all eight years. *Measured.*
 2. **Declared power fell by more than half.** The plant declared 92% of its rating on average in 2019 and 36% in 2025, then 50% in 2026. *Measured.*
-3. **The fall is units out of service, not a change in reporting.** A unit that was available declared about 300 MW in every year. The operator's notices cover all 31 long outages, 29 of them planned. *Measured.*
+3. **The fall is units out of service, not a change in reporting.** A unit that was available declared about 300 MW in every year. The operator's notices cover all 31 long outages, 29 of them planned. *Measured.* Some of them line up with work on the national grid's connection to the station, so this is not a measure of the plant's condition.
 4. **One unit was out for 1,230 days**, from September 2020 to January 2024. *Measured.*
 5. **The whole station stood still twice:** 118 days in 2023 and 136 days in 2025. *Measured.* The upper lake sat about 88% full the first time and 7% the second. *Inferred.*
 6. **Stored energy covered about three hours at full rating**, at 16:00 on a median day, in every year (2.9 to 3.5). Hours at *declared* power rose from 3.1 to 6.9, because fewer units were available and not because more energy was stored. *Inferred.*
@@ -56,7 +56,9 @@ Every number is one of two kinds:
 - Every outage of 14 days or more matches an outage notice from the operator. These spells make up 92% of all unit-days at zero.
 - The work is public. Two of six main inlet valves were replaced in 2023, which meant draining the station, with the other four planned for 2025 ([Water Power Magazine](https://www.waterpowermagazine.com/?p=27643)). A rebuild of up to ten years and up to all six units is being prepared, within a £1bn programme that also covers Ffestiniog ([same, September 2025](https://www.waterpowermagazine.com/analysis/re-planting-the-future-how-dinorwig-and-ffestiniog-are-being-rebuilt-to-power-the-uk-for-decades/)). In July 2026 GE Vernova was chosen to replace the first two units, at 315 MW each, by the end of the decade ([GE Vernova](https://www.gevernova.com/news/press-releases/engie-la-caisse-select-ge-vernova-next-phase-modernization-dinorwig-pumped-storage)).
 
-**Not known:** what kept DINO-1 out for so long beyond the notice's word "mechanical", and whether all four remaining valves were finished in 2025. No public source was found for either.
+**Part of it lines up with grid work.** National Grid is replacing the cables and the substation that connect the station. Ofgem's [2023 consultation](https://www.ofgem.gov.uk/sites/default/files/2023-01/Dinorwig-Pentir%20Project%20Assessment%20Consultation_Finalv21674746351301.pdf) (paragraph 3.2 and its footnote) set out three outage windows starting in April 2024, 2025 and 2026, each replacing the substation bays of two generators. Long outages of two units began at the end of March in each of those years: DINO-5 and 6, then DINO-3 and 4, then DINO-1 and 2. The first new circuit was switched on in January 2025, the month DINO-5 and 6 came back, and [the second](https://www.waterpowermagazine.com/news/national-grid-energises-second-dinorwig-pentir-circuit/) by April 2026, weeks after DINO-3 and 4 did. The notices say "electrical" for 2024 and 2026 and "mechanical" for 2025, when valves were also due. No source ties these outages to the grid work by name. The link is this project's reading of the dates.
+
+**Not known:** how much of the fall is grid work and how much is the plant, what kept DINO-1 out for so long beyond the notice's word "mechanical", and whether all four remaining valves were finished in 2025. No public source was found for any of these.
 
 ## Outages and shutdowns
 *Measured.* Share of time each unit declared any output at all:
