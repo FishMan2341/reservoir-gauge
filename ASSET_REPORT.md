@@ -12,7 +12,7 @@ Every number is one of two kinds:
 4. **One unit was out for 1,230 days**, from September 2020 to January 2024. *Measured.*
 5. **The whole station stood still twice:** 118 days in 2023 and 136 days in 2025. *Measured.* The upper lake sat about 88% full the first time and 7% the second. *Inferred.*
 6. **Stored energy covered about three hours at full rating**, at 16:00 on a median day, in every year (2.9 to 3.5). Hours at *declared* power rose from 3.1 to 6.9, because fewer units were available and not because more energy was stored. *Inferred.*
-7. **Across all four British plants, declared output in 2024 averaged 63% of rating.** A note the regulator cites for its 90% availability target sampled six units, which were available 90% of the time. All sixteen averaged 62%. *Measured.* [Details](#who-could-use-this).
+7. **Across all four British plants, declared output in 2024 averaged 63% of rating.** Five of the sixteen units were out for at least three quarters of that year. This describes an old fleet in the middle of major works, not what a new plant would do. *Measured.* [Details](#what-the-availability-evidence-covers).
 
 ## Energy, efficiency and cycles
 *Measured (Elexon B1610 meter).* 2019 starts in February and 2026 ends in November.
@@ -292,14 +292,19 @@ Stakes in such plants do change hands. CDPQ agreed to buy 25% of Dinorwig's owne
 - A supported plant must be available [90% of each year, and "planned maintenance, including major overhauls, still counts against availability"](https://www.ofgem.gov.uk/sites/default/files/2026-12/LDES%20Special%20Licence%20Conditions%20Decision.pdf) (paragraphs 2.79 and 2.91 to 2.96). Missing it can cost that year's floor payment, or turn it into an advance to be repaid. Availability is worked out from the plant's declared import and export limits. The export limits are the same records this tool reads.
 
 ### What the availability evidence covers
-Ofgem cites Arup's note as "indicative evidence that availability of around 90% is plausible". The pumped-storage half of its history is six units in 2024: two each at Cruachan, Dinorwig and Foyers. They averaged 90%. The other ten averaged 46%, and all sixteen 62%. Three of the four Dinorwig units left out, and two of the four at Ffestiniog, were out for most of that year for overhaul, refurbishment or planned electrical work.
+Ofgem set one target of 90% for every technology. For pumped storage it had consulted on 95% in March 2026 and 92.5% in July, so the final figure is the lowest of the three. It gives two pieces of work by Arup as "indicative evidence that availability of around 90% is plausible, allowing for planned maintenance" (paragraphs 2.91 to 2.94):
+- **An engineering estimate** for a generic plant: 92.1% for pumped storage, with two weeks of maintenance a year and a three-week overhaul every two years.
+- **A record of 2024** for seven batteries and six pumped-storage units: Cruachan 1 and 2, Dinorwig 1 and 3, Foyers 1 and 2. The six were available 90% of the time.
 
-Read this with care:
-- Arup says plainly that it is a one-year sample, that causes were not studied, and that it should not be read as a forecast. Its separate engineering estimate for a generic pumped-storage plant is 92.1%.
-- No British pumped-storage plant has opened for over 40 years, and two of the four are being rebuilt. New plants may do better in their early years.
+Counted the same way, all sixteen British pumped-storage units were available 62% of 2024. Most of the gap is five units, three at Dinorwig and two at Ffestiniog, that were out for at least three quarters of the year for overhaul, refurbishment or planned electrical work. The other eleven averaged 85%.
+
+**This does not show that 90% is wrong for a new plant.** Read it with care:
+- Arup counts any time at zero as unavailable, planned or not, and so does this report. No outages were taken out of either figure.
+- Arup says that its history is one year and a sample, that causes were not studied, that the age of the fleet may not reflect new projects, and that its results are not predictions. It says it chose from the largest units with continuous data, and did not consider age or maintenance. It does not list the units it left out.
+- No British pumped-storage plant has opened for over 40 years. Ffestiniog has been going through a rebuild, and Dinorwig is preparing for one. Old plants in the middle of major works are a poor guide to new ones.
 - "Available" here means any declared output above zero. Ofgem's licence measure counts partial output, uses the lower of import and export, and gives relief for some events. **None of these percentages is what a plant would score under the licence.**
 
-What the longer record adds is that heavy overhauls came in runs of years. Dinorwig's units were available 88.5% of the time in 2019, 81% in 2020, and less than 70% in every year since.
+What the longer record adds is that long outages came in runs of years. Dinorwig's units were available 88.5% of the time in 2019, 81% in 2020, and less than 70% in every year since. The six units in the sample averaged between 61% and 86% in the other years from 2019 to 2026, and all sixteen between 43% and 78%. That bears on how much a single year can say about a plant late in its life.
 
 ## What this report cannot say
 - Why the plant was run as it was, what it earned, or its condition.

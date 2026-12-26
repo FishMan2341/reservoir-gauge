@@ -9,3 +9,7 @@ All of this came after the frozen test, on 26 December 2026. It adds to the [res
 - **Arup comparison.** One try per unit. Total hours matched within 6. The longest spells matched for two units of six.
 - **DUKES comparison.** One try. Three gaps above 2% are unexplained.
 - **Images.** Eleven dates picked by eye from the clear ones.
+
+## Checked again from primary sources, 26 December 2026
+Second download, separate code, documents read in full. Every number in the measured tables was reproduced. These points were corrected:
+- **Availability comparison.** The figures hold: 90% for Arup's six units, 62% for all sixteen, same definition. The framing did not. The report now says that Ofgem lowered its target to 90%, that a separate engineering estimate gives 92.1%, that five units in long outages make most of the gap (the other eleven averaged 85%), and that an old fleet under repair is a poor guide to new plants. It is no longer set against the regulator's target in the main findings.
