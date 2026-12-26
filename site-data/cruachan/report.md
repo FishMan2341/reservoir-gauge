@@ -1,6 +1,6 @@
 # Cruachan: asset report, 2019-02-01 to 2026-12-01
 
-Stored-energy method at this plant: **failed**. Failed its test (r 0.13). Rain fills the upper lake and the meter cannot see it.
+Stored-energy method at this plant: **failed**. Failed its test (r 0.12). Rain also fills the upper lake, which the meter cannot see.
 
 Measures that need the inferred level are left out.
 

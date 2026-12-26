@@ -40,7 +40,7 @@ PLANTS = {p.key: p for p in (
           "Met its correlation bar (r 0.76), but plain net pumping did as well (0.78) and the energy scale was wrong.",
           False, ("ffes",)),
     Plant("cruachan", "Cruachan", _units("CRUA", 4), 440, None, FAILED,
-          "Failed its test (r 0.13). Rain fills the upper lake and the meter cannot see it.", True, ("crua",)),
+          "Failed its test (r 0.12). Rain also fills the upper lake, which the meter cannot see.", True, ("crua",)),
     Plant("foyers", "Foyers", _units("FOYE", 2), 300, None, UNTESTED,
           "Never tested. The upper lake is a natural loch with its own inflow.", True, ("foye",)),
 )}

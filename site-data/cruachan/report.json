@@ -1,7 +1,7 @@
 {
  "plant": "Cruachan",
  "status": "failed",
- "status_note": "Failed its test (r 0.13). Rain fills the upper lake and the meter cannot see it.",
+ "status_note": "Failed its test (r 0.12). Rain also fills the upper lake, which the meter cannot see.",
  "start": "2019-02-01",
  "end": "2026-12-01",
  "rated_mw": 440,
