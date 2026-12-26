@@ -58,9 +58,9 @@
 </div>
 
 <div class="result">
-<p>Its level isn’t published, but its electricity meter is. Add what was pumped, subtract what was generated, and you have a running level.</p>
+<p>No public filing gives its level, but its electricity meter is public. Add what was pumped, subtract what was generated, and you have a running level.</p>
 <p>Satellites can check it, because the lake shrinks as it empties. On <strong>{{images}} images from {{years_test}}</strong> that were never used to build the method, level and lake size had a <strong>correlation of {{r}}</strong>, where 1 is a perfect match.</p>
-<p class="but">{{repeats}} of those images show one long shutdown, so there are {{states}} separate lake states. It failed at one of two other lakes, and winter is untested. <a href="#limits">All the limits</a></p>
+<p class="but">The pass was thin. {{repeats}} of those images show one long shutdown, so there are {{states}} separate lake states, and a stricter count would have missed the pass mark. A simpler version did slightly better ({{r_plain}}), and the tool uses that one. The method failed at one of two other lakes. Winter is untested. It didn’t help with trading, and nobody in the industry has been asked about it. <a href="#limits">All the limits</a></p>
 </div>
 </section>
 
@@ -69,7 +69,7 @@
 <h2>The books for one day</h2>
 <p>Pumping and falling water both lose energy. Over a full round trip Dinorwig gives back about 75% of what it takes, so each unit pumped is booked at 75%. Each unit generated comes off in full.</p>
 <p>The level can’t pass full or go below empty. Whenever the lake reaches either end, earlier errors are wiped out.</p>
-<p>The tool walks through the meter forwards, then backwards, and averages the two. The result is good to about <strong>±{{band}} GWh</strong>, out of {{full_gwh}} when full.</p>
+<p>The tool walks through the meter forwards, then backwards, and averages the two. The result came within <strong>{{band}} GWh</strong> of what the photo implied on {{inside}} of {{images}} images. A full lake holds {{full_gwh}}.</p>
 </div>
 <div class="scroll" tabindex="0" role="region" aria-label="Ledger for 9 July 2026"><table class="ledger"><caption><span>Dinorwig, 9 July 2026, MWh</span></caption>
 <thead><tr><th scope="col">Entry</th><th scope="col">In</th><th scope="col">Out</th><th scope="col">In the lake</th></tr></thead>
@@ -79,7 +79,7 @@
 <section class="slate" id="years">
 <div class="wrap">
 <h2>Eight years of the lake</h2>
-<p>Each strip is a year, filled as the lake was filled. The solid part is the lowest level each day and the pale part shows how far it rose. The plant stood still twice for planned work: {{still1}} days in {{still1_year}} with the lake about {{still1_full}} full, and {{still2}} days in {{still2_year}} with it nearly empty.</p>
+<p>Each strip is a year, filled as the lake was filled. The solid part is the lowest level each day and the pale part shows how far it rose. The plant stood still twice for planned work: {{still1}} days in {{still1_year}} with the lake high ({{still1_full}} full by the meter, {{shut_lo_pct}} to {{shut_hi_pct}} by the photos), and {{still2}} days in {{still2_year}} with it nearly empty.</p>
 <p class="yread js" id="yread" aria-live="off">&nbsp;</p>
 <div class="sheet js" id="sheet"><svg id="tides" role="img" aria-label="Daily level of the lake for each year from 2019 to 2026. The values are in the daily data file."></svg></div>
 <div class="yctl js"><label for="day">Day</label><input type="range" id="day" min="0" max="1" value="0"><p class="key"><i class="tri"></i> One of the {{images}} test images</p></div>
@@ -91,7 +91,7 @@
 <section class="wrap" id="test">
 <div class="head">
 <h2>The test</h2>
-<p>The rule and the pass mark were fixed in advance, and the test was run once. It needed a correlation of {{bar}} with the low end of its 95% range above {{bar_lo}}. It got {{r}}, with a range of {{r_lo}} to {{r_hi}}.</p>
+<p>The rule and the pass marks were pushed to GitHub first, and then the test was run once. It needed a correlation of {{bar}} with the low end of its 95% range at {{bar_lo}} or more. It got {{r}}, with a range of {{r_lo}} to {{r_hi}}. It also had to beat simple rules by a set margin, and did.</p>
 </div>
 
 <figure class="exhibit scatter">
@@ -102,7 +102,7 @@
 <dl>
 <div><dt>The worst miss is the photo’s fault</dt><dd>On {{misread_day}} the shaded slope beside the lake was counted as water (blue, below right). The photo then implied {{misread_photo}} GWh and the meter said {{misread_meter}}. It stays in the result, because no image could be dropped by hand.
 <div class="pair"><img src="images/misread-a.webp" width="340" height="340" loading="lazy" alt="Infrared view of the lake on {{misread_day}}: a dark lake inside a pale rim."><img src="images/misread-b.webp" width="340" height="340" loading="lazy" alt="The same view with everything counted as water in blue. The blue runs over the rim and onto the slope below."></div></dd></div>
-<div><dt>The {{still1_year}} misses are the meter’s</dt><dd>The books said {{shut_meter}} GWh for the whole {{still1}} days. The photos imply {{shut_lo}} to {{shut_hi}}. The level was already too high when the shutdown began, and we can’t say why.</dd></div>
+<div><dt>The {{still1_year}} misses are probably the meter’s</dt><dd>The books said {{shut_meter}} GWh for the whole {{still1}} days. The photos imply {{shut_lo}} to {{shut_hi}}. The level was probably about 1 GWh too high when the shutdown began. The cause isn’t known.</dd></div>
 </dl>
 </div>
 <details><summary>All {{images}} images as a table</summary>{{test_table}}</details>
@@ -110,8 +110,8 @@
 
 <div class="exhibit">
 <h3>A plain balance beat the cleverer version</h3>
-<p>The test was written for a filter that also weighed other evidence. Plain bookkeeping, run both ways, did slightly better on the same images, so the tool uses that. The switch was made after seeing the result.</p>
-<div class="scroll" tabindex="0" role="region" aria-label="Methods compared"><table class="methods"><caption><span>Correlation with the lake’s size on the same {{images}} images. Dot: correlation. Bar: 95% range.</span></caption>
+<p>The test was written for a filter that works out how likely each possible level is. Plain bookkeeping, run both ways, did slightly better on the same images, so the tool uses that. The switch was made after seeing the result.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Methods compared"><table class="methods"><caption><span>Correlation with the lake’s size on the same {{images}} images.<span class="plotkey"> Dot: correlation. Bar: 95% range.</span></span></caption>
 <thead><tr><th scope="col">Method</th><th scope="col" class="num">Correlation</th><th scope="col" class="plot" aria-hidden="true"><span>0</span><span>0.5</span><span>1</span></th><th scope="col" class="num">95% range</th><th scope="col" class="num">Typical error, hectares</th></tr></thead>
 <tbody>{{methods_rows}}</tbody></table></div>
 <p class="fine">Always guessing the average lake size gives an error of {{err_constant}} hectares. The lake ran from {{small}} to {{big}} hectares in these images.</p>
@@ -126,11 +126,12 @@
 <div class="exhibit limits" id="limits">
 <h3>What the test doesn’t show</h3>
 <ul>
-<li><b>The evidence is thinner than {{images}} images.</b> With each lake state counted once there are {{states}}. The low end of the range is then {{r_state_lo}}, which misses the {{bar_lo}} it needed.</li>
+<li><b>The evidence is thinner than {{images}} images.</b> The test needed at least 40. With each lake state counted once there are {{states}}, and the low end of the tested filter’s range is {{r_state_lo}}, under the {{bar_lo}} it needed.</li>
 <li><b>Winter is untested.</b> {{winter_images}} of the {{images}} images falls between November and February.</li>
-<li><b>It doesn’t carry over.</b> At Cruachan it failed ({{cr_r}} on {{cr_images}} images), because rain fills that lake and no meter sees rain. At Ffestiniog it scored {{ff_r}} on {{ff_images}} images, and just netting recent pumping did as well ({{ff_net}}).</li>
-<li><b>The photos measure area.</b> Turning area into energy relies on images from 2019 and 2020 and on the published {{full_gwh}} GWh capacity. One trade source says 10.4.</li>
-<li><b>It is no use for trading.</b> The level didn’t help forecast output, pumping or price in about 100 comparisons.</li>
+<li><b>It doesn’t carry over.</b> At Cruachan it failed ({{cr_r}} on {{cr_images}} images). Rain also fills that lake, which no meter sees, and the automatic rule put its size at {{cr_size}} GWh when the published figure is about 7. At Ffestiniog it scored {{ff_r}} on {{ff_images}} images, and just netting recent pumping did as well ({{ff_net}}).</li>
+<li><b>The photos measure area.</b> Turning area into energy relies on images from 2019 and 2020 and on the published {{full_gwh}} GWh capacity. One <a href="https://chrisbond.substack.com/p/im-sorry-they-havent-a-clue">secondary source</a> says 10.4. Satellites did not measure energy.</li>
+<li><b>It didn’t help with trading.</b> About 100 comparisons found no usable gain in forecasting output, pumping or price.</li>
+<li><b>Its usefulness is unknown.</b> No one in the industry has been asked whether this is useful, and no hydropower engineer has reviewed it.</li>
 </ul>
 </div>
 </section>
@@ -138,7 +139,7 @@
 <section class="report wrap" id="report">
 <div class="head">
 <h2>Asset report: Dinorwig, 2019 to 2026</h2>
-<p>The same records make an owner’s report on the plant. Two kinds of figure appear here, and each one is marked.</p>
+<p>The same records show how the plant was used. This is independent work, and the plant’s owner had no part in it. Two kinds of figure appear here, and each one is marked.</p>
 <dl class="kinds">
 <div><dt><small class="kind measured">Measured</small></dt><dd>Straight from public filings: the meter, each unit’s declared maximum output, and the operator’s outage notices.</dd></div>
 <div><dt><small class="kind inferred">Inferred</small></dt><dd>Needs the level worked out on this page, with its ±{{band}} GWh.</dd></div>
@@ -146,24 +147,22 @@
 </div>
 
 <figure class="exhibit half">
-<figcaption><p class="no">Exhibit 1 <small class="kind measured">Measured</small></p><h3>Efficiency held at {{eff_all}}%. Declared power fell from {{dec19}} of rating to {{dec25}}.</h3><p>Declared power is the most the plant told the grid it could deliver. It averaged {{dec19_mw}} MW in 2019 and {{dec25_mw}} MW in 2025, against a rating of {{rated}}, and was back to {{dec26}} in 2026. Efficiency stayed between {{eff_lo}} and {{eff_hi}}.</p></figcaption>
+<figcaption><p class="no">Exhibit 1 <small class="kind measured">Measured</small></p><h3>Efficiency held at about {{eff_all}}% every year</h3><p>Output was about {{eff_all}}% of pumping every year, or {{eff_draw}}% counting all power drawn.</p><p>Declared power is the most the plant tells the grid it can deliver. Dinorwig declared {{dec19}} of its rating on average in 2019, {{dec25}} in 2025 and {{dec26}} in 2026 (to November). Units were out of service, mostly for planned work. Some outages line up with National Grid’s replacement of the station’s grid connection, so this is not a measure of the plant’s condition.</p></figcaption>
 <div class="plotbox js"><svg id="exh1" role="img" aria-label="Efficiency and declared power by year. The values are in the table below."></svg></div>
 </figure>
 
 <figure class="exhibit half">
-<figcaption><p class="no">Exhibit 2 <small class="kind inferred">Inferred</small></p><h3>A full-power run would last about three hours</h3><p>On a median day at 16:00 UTC the lake held {{h_lo}} to {{h_hi}} hours at full rating, in every year. At the power it had declared, hours rose from {{h19}} to {{h26}}. That is mostly fewer units drawing on the lake, since its own level changed little. The shaded range is the ±{{band}} GWh.</p></figcaption>
+<figcaption><p class="no">Exhibit 2 <small class="kind inferred">Inferred</small></p><h3>A full-power run would last about three hours</h3><p>On a median day at 16:00 UTC the lake held {{h_lo}} to {{h_hi}} hours at full rating, in every year. At the power it had declared, hours rose from {{h19}} to {{h26}}. That is mostly because fewer units were in service. The lake’s own level changed little. The shaded range is the ±{{band}} GWh.</p></figcaption>
 <div class="plotbox js"><svg id="exh2" role="img" aria-label="Hours of stored energy by year. The values are in the table that follows."></svg></div>
 </figure>
 
 <figure class="exhibit">
-<figcaption><p class="no">Exhibit 3 <small class="kind measured">Measured</small></p><h3>The lost power is whole units out of service</h3><p>{{long_unit}} was out for {{long_days}} days, from {{long_from}} to {{long_to}}. The operator’s notices cover all {{n_out}} outages of 14 days or more, and call {{n_planned}} of them planned. Units that were available declared {{each_lo}} to {{each_hi}} MW each, year after year.</p></figcaption>
+<figcaption><p class="no">Exhibit 3 <small class="kind measured">Measured</small></p><h3>Most long outages were planned work</h3><p>The operator’s notices cover all {{n_out}} outages of 14 days or more and call {{n_planned}} of them planned. The whole station shut for {{still1}} days in {{still1_year}} and {{still2}} days in {{still2_year}} during announced works.</p><p>The longest outage, {{long_days}} days on {{long_unit}}, is listed as mechanical and unplanned. It ran from {{long_from}} to {{long_to}}, and the {{still1_year}} works on Units 1 and 2 fell inside it. No public source was found for why it lasted so long. Units that were available declared {{each_lo}} to {{each_hi}} MW each in every year.</p></figcaption>
 <p class="swatches js"><span><i></i> Planned</span> <span><i class="un"></i> Unplanned</span></p>
 <p class="pick js" id="opick" aria-live="polite">&nbsp;</p>
 <div class="plotbox js"><svg id="exh3" role="group" aria-label="Outages of the six units from 2019 to 2026"></svg></div>
 <details><summary>All {{n_out}} outages as a table</summary>{{outage_table}}</details>
 </figure>
-
-{{availability_exhibit}}<!-- Exhibit 4, the comparison with the regulator's availability evidence, goes here. See AVAILABILITY_EXHIBIT in generator/build.py. -->
 
 <div class="exhibit">
 <h3>Year by year</h3>
@@ -177,14 +176,14 @@
 <section class="wrap" id="plants">
 <div class="head">
 <h2>The other three plants</h2>
-<p>Britain has four pumped-storage plants. Every one spent a long spell well under its rating. No lake level is given for the other three, because the method failed, did no better than a simple rule, or was not tested there.</p>
+<p>Britain has four pumped-storage plants. Every one had long outages in these years. No lake level is given for the other three, because the method failed, did no better than a simple rule, or was not tested there.</p>
 </div>
 <figure class="exhibit">
-<figcaption><p class="no">Exhibit {{plants_no}} <small class="kind measured">Measured</small></p><h3>Declared power as a share of rating</h3></figcaption>
+<figcaption><p class="no">Exhibit 4 <small class="kind measured">Measured</small></p><h3>Declared power as a share of rating</h3></figcaption>
 <div class="small js" id="small"></div>
 <dl class="plantnotes">
 <div><dt>Ffestiniog</dt><dd>Lowest at {{ff_low}} in {{ff_low_year}}, during a nine-year rebuild.</dd></div>
-<div><dt>Cruachan</dt><dd>Lowest at {{cr_low}} in {{cr_low_year}}. Its owner blames a failed grid connection, which is a network fault and not a plant one.</dd></div>
+<div><dt>Cruachan</dt><dd>Lowest at {{cr_low}} in {{cr_low_year}}, with two of its four units out. Its owner says a grid connection failed in equipment it does not own. It is also upgrading the same two units.</dd></div>
 <div><dt>Foyers</dt><dd>Lowest at {{fo_low}} in {{fo_low_year}}, when it was shut for part of the year.</dd></div>
 </dl>
 <details><summary>Declared power and load factor for all four</summary>{{plants_table}}{{load_table}}</details>
@@ -238,7 +237,7 @@ reservoir-gauge report dinorwig \
 
 <footer class="wrap">
 <p>Contains modified Copernicus Sentinel data 2019 to 2026 (<a href="https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice">terms</a>). Each photo shown is Sentinel-2, from the year in its date, cropped, enlarged and brightened. Contains BMRS data © Elexon Limited copyright and database right 2026 (<a href="https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/">licence</a>).</p>
-<p>Not investment advice. Code under the MIT licence; data and images under the terms above. Typefaces: Schibsted Grotesk and Sofia Sans, SIL Open Font License.</p>
+<p>Independent work, not endorsed by any plant owner, Elexon, National Grid or the EU. Not investment advice. Code under the MIT licence; data and images under the terms above. Typefaces: Schibsted Grotesk and Sofia Sans, SIL Open Font License.</p>
 </footer>
 </body>
 </html>

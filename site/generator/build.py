@@ -4,9 +4,6 @@
 
 Every number on the page comes from site-data through this script. Edit index.template.html, not index.html.
 share.html is the source of share.png (1200 x 627, screenshot it from a local server, see the note in that file).
-
-AVAILABILITY_EXHIBIT holds back the comparison with the regulator's availability evidence. Set it to True once that
-comparison is verified: Exhibit 4 then appears in the asset report, built from crosscheck_arup_2024.csv.
 """
 import csv
 import datetime as dt
@@ -18,8 +15,6 @@ import statistics
 from pathlib import Path
 
 from PIL import Image
-
-AVAILABILITY_EXHIBIT = False
 
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parent
@@ -142,6 +137,8 @@ def main():
              inside=band["images_inside"], miss=n(band["largest_miss_mwh"] / 1000, 1),
              ff_images=others["Ffestiniog"]["images"], ff_r=r2(others["Ffestiniog"]["r"]), ff_net=r2(others["Ffestiniog"]["r_net_pumping"]),
              cr_images=others["Cruachan"]["images"], cr_r=r2(others["Cruachan"]["r"]))
+    frozen = json.loads((SITE.parent / "out" / "confirm_result.json").read_text(encoding="utf-8"))
+    v["cr_size"] = n(frozen["crua_auto"]["C"] / 1000)
     v["winter_images"] = {0: "None", 1: "One", 2: "Two"}[sum(when(r["time_utc"]).month in (11, 12, 1, 2) for r in seen)]
     small, big = min(float(r["area_ha"]) for r in seen), max(float(r["area_ha"]) for r in seen)
     v.update(small=n(small), big=n(big))
@@ -153,7 +150,8 @@ def main():
     v["repeats"] = WORDS[len(shut)]
     v["photo_count"], v["photo_count_low"] = WORDS[len(images)], WORDS[len(images)].lower()
     v.update(shut_meter=n(float(shut[0]["inferred_mwh"]) / 1000, 1), shut_lo=n(min(float(r["level_from_area_mwh"]) for r in shut) / 1000, 1),
-             shut_hi=n(max(float(r["level_from_area_mwh"]) for r in shut) / 1000, 1))
+             shut_hi=n(max(float(r["level_from_area_mwh"]) for r in shut) / 1000, 1),
+             shut_lo_pct=pct(min(float(r["level_from_area_mwh"]) for r in shut) / full), shut_hi_pct=pct(max(float(r["level_from_area_mwh"]) for r in shut) / full))
 
     kind = lambda r: "Shutdown" if r in shut else "Misread photo" if r is misread else ""
     v["test_table"] = table("Every test image. GWh by photo turns the lake's area into energy with the curve set on 2019 and 2020.",
@@ -214,9 +212,8 @@ def main():
 
     # --- asset report
     eff = [op[y]["round_trip_efficiency"] for y in YEARS]
-    v.update(eff_all=n(100 * report_eff(op), 0), eff_lo=pct(min(eff), 1), eff_hi=pct(max(eff), 1),
-             dec19=pct(dec["2019"]["declared_share_of_rating"]), dec25=pct(dec["2025"]["declared_share_of_rating"]), dec26=pct(dec["2026"]["declared_share_of_rating"]),
-             dec19_mw=n(dec["2019"]["declared_mw_mean"]), dec25_mw=n(dec["2025"]["declared_mw_mean"]))
+    v.update(eff_all=n(100 * report_eff(op), 0), eff_draw=n(100 * report_eff(op, "round_trip_efficiency_all_draw"), 0),
+             dec19=pct(dec["2019"]["declared_share_of_rating"]), dec25=pct(dec["2025"]["declared_share_of_rating"]), dec26=pct(dec["2026"]["declared_share_of_rating"]))
     each = [dec[y]["declared_mw_mean"] / (6 - dec[y]["units_at_zero_mean"]) for y in YEARS]  # MW declared by a unit that was available
     v.update(each_lo=n(min(each)), each_hi=n(max(each)), rated=n(int(bench[0]["rated_mw"])))
     longest = max(outages, key=lambda r: float(r["days"]))
@@ -235,6 +232,7 @@ def main():
         line("Output, GWh", op, "output_gwh", n),
         line("Pumping, GWh", op, "pumping_gwh", n),
         line("Round-trip efficiency", op, "round_trip_efficiency", lambda x: pct(x, 1)),
+        line("The same, counting all power drawn", op, "round_trip_efficiency_all_draw", lambda x: pct(x, 1)),
         line("Declared power, average MW", dec, "declared_mw_mean", n),
         line("Declared power, share of rating", dec, "declared_share_of_rating", pct),
         line("Units at zero, average of six", dec, "units_at_zero_mean", lambda x: n(x, 1)),
@@ -263,17 +261,6 @@ def main():
     low = {p: min(d["share"], key=d["share"].get) for p, d in plants.items()}
     for p, k in (("Ffestiniog", "ff"), ("Cruachan", "cr"), ("Foyers", "fo")):
         v[f"{k}_low"], v[f"{k}_low_year"], v[f"{k}_mw"] = pct(plants[p]["share"][low[p]]), low[p], plants[p]["mw"]
-
-    # --- the held-back exhibit
-    units = rows("crosscheck_arup_2024.csv")
-    v["availability_exhibit"], v["plants_no"] = "", 5 if AVAILABILITY_EXHIBIT else 4
-    if AVAILABILITY_EXHIBIT:
-        share = lambda some: statistics.mean(float(u["share_of_time_available"]) for u in some)
-        sampled = [u for u in units if u["arup_hours_at_zero"]]
-        v["availability_exhibit"] = fill((HERE / "availability.fragment.html").read_text(encoding="utf-8"), {
-            "a_sampled": len(sampled), "a_units": len(units), "a_sampled_share": pct(share(sampled)), "a_all_share": pct(share(units)),
-            "a_rows": "".join(f'<tr><th scope="row">{u["plant"]} {u["unit"][-1]}</th><td class="plot"><i class="fill" style="width:{100 * float(u["share_of_time_available"]):.1f}%"></i></td>'
-                              f'<td class="num">{pct(float(u["share_of_time_available"]))}</td><td>{"In the sample" if u in sampled else ""}</td></tr>' for u in units)})
 
     # --- everything the charts need
     base = when("2019-01-01T00:00:00Z").date()
@@ -321,9 +308,9 @@ def board(gwh, w=46, h=314):
             f'<g clip-path="url(#c{gwh})"><rect width="{w}" height="{h}" fill="#00719a"/><g fill="#fff">{ticks}</g></g></svg>')
 
 
-def report_eff(op):
-    """Whole-period efficiency: all output over all pumping."""
-    return sum(o["output_gwh"] for o in op.values()) / sum(o["pumping_gwh"] for o in op.values())
+def report_eff(op, key="round_trip_efficiency"):
+    """Whole-period efficiency: all output over all pumping, or over all power drawn."""
+    return sum(o["output_gwh"] for o in op.values()) / sum(o["output_gwh"] / o[key] for o in op.values())
 
 
 def fill(text, values):

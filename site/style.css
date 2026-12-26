@@ -80,6 +80,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .books p{margin-top:.9rem}
 table{border-collapse:collapse;width:100%;font-size:.9375rem;line-height:1.35}
 caption{text-align:left;font-size:.875rem;color:var(--ink2);padding-bottom:.5rem}
+caption .plotkey{display:inline;position:static}
 caption span{display:block;position:sticky;left:0;width:fit-content;max-width:min(66ch,calc(100vw - 2rem))}
 th,td{text-align:left;font-weight:400;padding:.6rem .75rem .6rem 0;vertical-align:top;border-top:1px solid var(--hair)}
 thead th{font-size:.8125rem;font-weight:600;color:var(--ink2);border-top:0;vertical-align:bottom}
@@ -115,6 +116,7 @@ th small,td small{display:block;font-weight:400;color:var(--ink2)}
 #test,.report,#plants,#method{padding-top:var(--gap)}
 .head p{margin-top:.9rem}
 .exhibit{margin-top:clamp(2.5rem,5vw,4rem);border-top:3px solid var(--ink);padding-top:.9rem}
+.exhibit figcaption p+p{margin-top:.7rem}
 .exhibit h3+p,.exhibit h3+.scroll{margin-top:.6rem}
 .exhibit>.fine,.exhibit>p:last-child{margin-top:.9rem}
 .plotbox{position:relative;margin-top:1.25rem}
@@ -142,7 +144,6 @@ dt{font-weight:700}
 .dot.own{background:var(--water)}
 .methods .num:nth-child(2){padding-right:1.25rem}
 .methods .plot+.num{padding-left:1.25rem}
-.fill{left:0;height:12px;margin-top:-6px;background:var(--rust)}
 .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem 6px;margin-top:1.25rem}
 .photos img,.nest svg{width:100%;height:auto;aspect-ratio:1}
 .photos p{font-size:.8125rem;line-height:1.3;margin-top:.35rem;color:var(--ink2)}
@@ -195,6 +196,13 @@ footer p{max-width:100ch}
   .top nav{gap:1.1rem;font-size:.875rem;width:100%;justify-content:space-between;margin-top:-.4rem}
   .top nav a:last-child{display:none}
   .strip,.yctl{margin-inline:0}
+}
+@media (max-width:699px){
+  .methods{min-width:0}
+  .methods .plot,.plotkey{display:none!important}
+  .methods .num:nth-child(2){padding-right:.75rem}
+  .methods .plot+.num{padding-left:0;white-space:nowrap}
+  .methods .num:last-child{padding-right:0;width:4.6rem}
 }
 @media (min-width:700px){
   .photos{grid-template-columns:repeat(6,1fr)}
