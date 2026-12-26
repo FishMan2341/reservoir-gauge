@@ -6,7 +6,7 @@ Every number is one of two kinds:
 - **Inferred**: needs the stored-energy level that this project rebuilds from the meter. It carries a band of ±1,200 MWh.
 
 ## Main findings
-1. **Efficiency held at 75%.** It stayed between 74.4% and 75.6% in all eight years. *Measured.*
+1. **Efficiency held at 75%.** It stayed between 74.4% and 75.6% in all eight years. This is output over pumping. Counting all power drawn, including machines spinning ready to respond, it is 72%. *Measured.*
 2. **Declared power fell by more than half.** The plant declared 92% of its rating on average in 2019 and 36% in 2025, then 50% in 2026. *Measured.*
 3. **The fall is units out of service, not a change in reporting.** A unit that was available declared about 300 MW in every year. The operator's notices cover all 31 long outages, 29 of them planned. *Measured.* Some of them line up with work on the national grid's connection to the station, so this is not a measure of the plant's condition.
 4. **One unit was out for 1,230 days**, from September 2020 to January 2024. *Measured.*
@@ -186,7 +186,7 @@ The two shutdowns dominate 2023 and 2025. Without them the plant spent 20% of 20
 | 2025 | 1,437 | 1,463 | +1.8% | 1,767 | 1,869 | +5.8% |
 <!-- end -->
 
-Most gaps are under 2%. Output in 2022 (+3.1%) and input in 2022 and 2025 (+3.8% and +5.8%) differ more, for reasons not found. DUKES has no plant-level figures, so this checks the fleet and not Dinorwig alone.
+Most gaps are under 2%. Output in 2022 (+3.1%) and input in 2022 and 2025 (+3.8% and +5.8%) differ more, for reasons not found. The 2025 figures are in their first edition, and DUKES revises earlier years. 2019 is left out because these data start in February. DUKES has no plant-level figures, so this checks the fleet and not Dinorwig alone.
 
 **A published count of outage hours.** Arup counted the hours at zero in 2024 for six pumped-storage units, from a commercial database, in a [note for Ofgem](https://www.ofgem.gov.uk/sites/default/files/2026-12/Technical%20Note%20Availability%20Analysis%20to%20Inform%20Special%20Licence%20Conditions.pdf) (tables 5 and 6). This tool gives the same totals to within 6 hours in 8,784. The longest single spell agrees for two units and not for the other four, for reasons not found.
 
@@ -277,7 +277,7 @@ Output over pumping. **This is an efficiency at Dinorwig and Ffestiniog only.** 
 
 - **Dinorwig is not alone.** Every plant had a long spell well under its rating.
 - **Ffestiniog** had at most two of four units from February 2019 to April 2021, and again in 2024 and 2025. The notices say overhaul and refurbishment, part of a [nine-year rebuild](https://www.waterpowermagazine.com/analysis/re-planting-the-future-how-dinorwig-and-ffestiniog-are-being-rebuilt-to-power-the-uk-for-decades/) due to finish in July 2026. Its efficiency rose from 68% to 76%. That fits newer machines, but no source confirms the cause.
-- **Cruachan** lost units 3 and 4 in late December 2025. Drax says a grid connection failure caused it and expects it to last into 2027 ([half-year results](https://www.drax.com/wp-content/uploads/2026/07/Drax-Half-Year-Results-RNS-30.07.2026.pdf)). The network, not the plant, explains its 2026 figure.
+- **Cruachan** lost units 3 and 4 in late December 2025. Drax, which owns the plant, says a grid connection failed in equipment it does not own, and expects the outage to last into 2027 ([half-year results](https://www.drax.com/wp-content/uploads/2026/07/Drax-Half-Year-Results-RNS-30.07.2026.pdf)). It is also upgrading the same two units. Units 1 and 2 were available 91% of the time in 2026, so units 3 and 4 explain that year's low figure.
 - **Foyers** was out from October 2019 to April 2020 (one unit until August). The notices give only a code, "B19". Elexon has no meter readings for any plant on 4 March 2020.
 
 ## Who could use this
@@ -293,8 +293,8 @@ Nobody in the industry has been asked. These are decisions the measures would be
 Stakes in such plants do change hands. CDPQ agreed to buy 25% of Dinorwig's owner in September 2024 ([La Caisse](https://www.lacaisse.com/en/node/11836)). The price was not disclosed.
 
 ### Current policy: the cap and floor scheme
-- Ofgem's scheme guarantees new long-duration storage a minimum income and caps its maximum. On 4 December 2026 it chose [16 projects, 7,645 MW](https://consult.ofgem.gov.uk/energy-generation/ldes-window-1-minded-to-decision/results/window1ldesfinaldecision.pdf). Three are pumped hydro: Loch Kemp, Coire Glas and Earba. It means to open a further window by the end of 2027.
-- Projects need [at least 100 MW and 8 hours at full power](https://www.ofgem.gov.uk/sites/default/files/2025-03/Long%20Duration%20Electricity%20Storage%20Technical%20Decision%20Document.pdf). For an existing plant only added capacity counts. **Dinorwig is not in the scheme.** At 1,728 MW its 9.1 GWh would last 5.3 hours.
+- Ofgem's scheme guarantees new long-duration storage a minimum income and caps its maximum. On 4 December 2026 it chose [16 projects, 7,645 MW](https://consult.ofgem.gov.uk/energy-generation/ldes-window-1-minded-to-decision/results/window1ldesfinaldecision.pdf). Three are pumped hydro: Loch Kemp, Coire Glas and Earba. It will decide by the end of 2027 whether to open a further window.
+- Projects using established technology need [at least 100 MW and 8 hours at full power](https://www.ofgem.gov.uk/sites/default/files/2025-03/Long%20Duration%20Electricity%20Storage%20Technical%20Decision%20Document.pdf). Newer technologies need 50 MW. An existing plant can apply only with a large refurbishment or expansion, and only the new capacity is supported. **Dinorwig is not among the projects chosen.** At 1,728 MW its 9.1 GWh would last 5.3 hours.
 - A supported plant must be available [90% of each year, and "planned maintenance, including major overhauls, still counts against availability"](https://www.ofgem.gov.uk/sites/default/files/2026-12/LDES%20Special%20Licence%20Conditions%20Decision.pdf) (paragraphs 2.79 and 2.91 to 2.96). Missing it can cost that year's floor payment, or turn it into an advance to be repaid. Availability is worked out from the plant's declared import and export limits. The export limits are the same records this tool reads.
 
 ### What the availability evidence covers

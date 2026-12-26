@@ -44,7 +44,7 @@ error: No stored-energy level for Cruachan. Failed its test (r 0.13). ...
 
 This is the plain balance, not the filter that was tested. It is the default because it did better on the same images, has nothing fitted, and can be checked by hand. That choice was made after seeing the test.
 
-**Error band: ±1,200 MWh.** The satellite area is turned into energy with a curve fitted to 23 images from 2019 and 2020. The band is the smallest that would hold 90% of unseen images, and it holds 38 of 41. The largest miss was 4,090 MWh, on an image where mountain shadow was counted as water. The band does not cover an error in the published 9.1 GWh, which would stretch every level by the same share.
+**Error band: ±1,200 MWh.** The satellite area is turned into energy with a curve fitted to 23 images from 2019 and 2020. The band is set to hold about 90% of new images: it is the 38th smallest of the 41 unseen misses, rounded up, so it holds 38 of 41. The largest miss was 4,090 MWh, on an image where mountain shadow was counted as water. The band does not cover an error in the published 9.1 GWh, which would stretch every level by the same share.
 
 ## Results against simple alternatives
 Same 41 unseen images of Dinorwig's upper lake.
