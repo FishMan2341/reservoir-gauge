@@ -26,7 +26,7 @@ reservoir-gauge report dinorwig --start 2024-01-01 --end 2025-01-01 --out my-rep
 | `level PLANT` | Prints the stored energy, or writes it with `--out level.csv` (`--every day` for one row a day) |
 | `report PLANT` | Prints the asset report, or writes Markdown, JSON and one CSV per table with `--out FOLDER` |
 
-The first run downloads from Elexon one month at a time. Later runs use the copy in `~/.cache/reservoir-gauge` (change it with `--cache`). Elexon publishes the meter about a week late.
+The first run downloads from Elexon one month at a time. A one-year report took about two and a half minutes. Later runs use the copy in `~/.cache/reservoir-gauge` (change it with `--cache`). Elexon publishes the meter about a week late.
 
 At Ffestiniog, Cruachan and Foyers `report` gives only what public filings show, and `level` refuses:
 

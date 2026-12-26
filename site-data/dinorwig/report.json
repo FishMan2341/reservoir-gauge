@@ -1,7 +1,7 @@
 {
  "plant": "Dinorwig",
  "status": "validated",
- "status_note": "Matched the upper lake's area in 41 unseen Sentinel-2 images, 2021 to 2026 (34 distinct lake states). Winter is untested.",
+ "status_note": "Matched the upper lake's area in 41 unseen Sentinel-2 images, 2021 to 2026. A thin pass: eight show one shutdown, and counting the 34 distinct lake states instead would miss the test's bar. Winter is untested.",
  "start": "2019-02-01",
  "end": "2026-12-01",
  "rated_mw": 1728,

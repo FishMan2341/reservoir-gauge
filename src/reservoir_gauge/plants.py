@@ -34,8 +34,8 @@ def _units(code, n):
 
 PLANTS = {p.key: p for p in (
     Plant("dinorwig", "Dinorwig", _units("DINO", 6), 1728, 9100, VALIDATED,
-          "Matched the upper lake's area in 41 unseen Sentinel-2 images, 2021 to 2026 (34 distinct lake states). "
-          "Winter is untested.", False, ("dino",)),
+          "Matched the upper lake's area in 41 unseen Sentinel-2 images, 2021 to 2026. A thin pass: eight show one shutdown, "
+          "and counting the 34 distinct lake states instead would miss the test's bar. Winter is untested.", False, ("dino",)),
     Plant("ffestiniog", "Ffestiniog", _units("FFES", 4), 360, None, NO_ADVANTAGE,
           "Met its correlation bar (r 0.76), but plain net pumping did as well (0.78) and the energy scale was wrong.",
           False, ("ffes",)),

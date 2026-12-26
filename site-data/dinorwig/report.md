@@ -1,6 +1,6 @@
 # Dinorwig: asset report, 2019-02-01 to 2026-12-01
 
-Stored-energy method at this plant: **validated**. Matched the upper lake's area in 41 unseen Sentinel-2 images, 2021 to 2026 (34 distinct lake states). Winter is untested.
+Stored-energy method at this plant: **validated**. Matched the upper lake's area in 41 unseen Sentinel-2 images, 2021 to 2026. A thin pass: eight show one shutdown, and counting the 34 distinct lake states instead would miss the test's bar. Winter is untested.
 
 Error band on the inferred level: ±1,200 MWh. It holds 38 of 41 unseen satellite images (32 of 34 distinct lake states). All but one of the 41 images fall between March and October, late morning. Winter is untested. Any error in the published 9.1 GWh itself, which would stretch every level by the same share.
 
