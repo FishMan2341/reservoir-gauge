@@ -10,7 +10,7 @@ Every number is one of two kinds:
 2. **Declared power fell by more than half.** The plant declared 92% of its rating on average in 2019 and 36% in 2025, then 50% in 2026. *Measured.*
 3. **The fall is units out of service, not a change in reporting.** A unit that was available declared about 300 MW in every year. The operator's notices cover all 31 long outages, 29 of them planned. *Measured.* Some of them line up with work on the national grid's connection to the station, so this is not a measure of the plant's condition.
 4. **One unit was out for 1,230 days**, from September 2020 to January 2024. *Measured.*
-5. **The whole station stood still twice:** 118 days in 2023 and 136 days in 2025. *Measured.* The upper lake sat about 88% full the first time and 7% the second. *Inferred.*
+5. **The whole station stood still twice:** 118 days in 2023 and 136 days in 2025. *Measured.* The upper lake sat high the first time (rebuilt level 88% full, satellite 74% to 80%) and low the second (7%). *Inferred, give or take 13 points.*
 6. **Stored energy covered about three hours at full rating**, at 16:00 on a median day, in every year (2.9 to 3.5). Hours at *declared* power rose from 3.1 to 6.9, because fewer units were available and not because more energy was stored. *Inferred.*
 7. **Across all four British plants, declared output in 2024 averaged 63% of rating.** Five of the sixteen units were out for at least three quarters of that year. This describes an old fleet in the middle of major works, not what a new plant would do. *Measured.* [Details](#what-the-availability-evidence-covers).
 
@@ -124,8 +124,8 @@ Station standstills of three days or more, with no unit pumping or generating:
 | 2025-03-31 19:30 | 2025-08-14 18:00 | 135.9 | 0 |
 <!-- end -->
 
-- **2023.** The notices say "a full station outage is required to facilitate work on Dino-1 and Dino-2". The level is inferred at 8.0 GWh, 88% full. A [local paper](https://www.pressreader.com/uk/caernarfon-herald/20230607/281569475122819), seen only as a search excerpt, reported at the time that water was being stored in the upper lake. Satellite images of the same weeks imply less, 6.5 to 7.1 GWh, so the inferred level was probably about 1 GWh too high.
-- **2025.** The level is inferred at 0.65 GWh, 7% full. Bloomberg reported in May 2025 that the water channels were empty for the first time in four decades ([Energy Connects](https://www.energyconnects.com/news/gas-lng/2025/may/the-uk-s-clean-power-future-relies-on-a-100-year-old-technology)). Eleven clear satellite images from the shutdown show the smallest lake of any used here.
+- **2023.** The notices say "a full station outage is required to facilitate work on Dino-1 and Dino-2". The level is inferred at 8.0 GWh, 88% full. A [local paper](https://www.pressreader.com/uk/caernarfon-herald/20230607/281569475122819), seen only as a search excerpt, reported at the time that water was being stored in the upper lake. Satellite images of the same weeks imply less, 6.7 to 7.3 GWh, so the inferred level was probably about 1 GWh too high.
+- **2025.** The level is inferred at 0.65 GWh, 7% full. Bloomberg reported in May 2025 that the water channels were empty for the first time in four decades ([Energy Connects](https://www.energyconnects.com/news/gas-lng/2025/may/the-uk-s-clean-power-future-relies-on-a-100-year-old-technology)). Fifteen clear satellite images on 12 days of the shutdown show the smallest lake of any read here. The test's quality rule had dropped 14 of them, and they were read afterwards.
 
 ## Hours of declared power backed by stored energy
 *Inferred.* Stored energy at 16:00 UTC divided by the output declared for that moment. `low` and `high` move the level by the band. Days with nothing declared are left out. The level is settled from 25 February 2019 to 26 October 2026, so the tables below cover that span.
@@ -211,7 +211,7 @@ Most gaps are under 2%. Output in 2022 (+3.1%) and input in 2022 and 2025 (+3.8%
 | FOYE-2 | 802.5 | 805.5 | 336.5 | 616.5 | 91% |
 <!-- end -->
 
-**The operator's own words about the lake.** Seven dated outage notices mention the lake or its storage, and six say which way. All six agree with the inferred level.
+**The operator's own words about the lake.** Outage notices on seven dates mention the lake or its storage, and on six of them they say which way. All six agree with the inferred level. A second search of all 2,449 Dinorwig notices found none that disagree. Notices that cap how long a unit may run were left out, because they do not mention the lake.
 
 | Date | The notice says | Inferred level |
 |---|---|---:|
@@ -222,7 +222,9 @@ Most gaps are under 2%. Output in 2022 (+3.1%) and input in 2022 and 2025 (+3.8%
 | 12 Nov 2025 | Pumping barred: "Storage Capacity" | 98% |
 | 19 Feb 2026 | Generating barred: "Storage Capacity" | 0.4% |
 
-Moving the notices to other dates never scored as well. But this check came after the test, there are only six, two are a day apart, and three had been seen before the rule was written. A notice is not a measurement. Two fall in winter months, which is not enough to call winter tested.
+Each level carries the band of 13 points either way, so the last one means "at or near empty", between 0% and 14%. On that day the operator published notices from 17:36 UTC that units 1, 2, 5 and 6 could not generate until 23:00. Units 3 and 4 were already out. "Barred" is this report's word for a notice that a unit had 0 MW available in that direction. The notices do not say which of the two lakes they mean.
+
+Moving the notices to other dates never scored as well. But this check came after the test, there are only six, two are a day apart, one was withdrawn, and three had been seen before the rule was written. A notice is not a measurement. Two fall in winter months, which is not enough to call winter tested.
 
 **Published ratings.** The 1,728 MW is in [Hansard, 1987](https://api.parliament.uk/historic-hansard/written-answers/1987/mar/18/dinorwig). Units have declared up to 1,800 MW together. The usual storage figure is 9.1 GWh, though the British Hydropower Association gives 10.4. If that were right, a full lake would hold 14% more than shown here.
 
