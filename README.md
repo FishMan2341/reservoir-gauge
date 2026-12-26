@@ -1,8 +1,11 @@
 # Reservoir Gauge
 How full is Britain's largest pumped-storage plant? This reconstructs the energy in Dinorwig's upper lake from its public electricity meter, then checks it against the lake's area in Sentinel-2 images.
 
-**Status: frozen, holdout unopened.**
+**Result: passed its one frozen test, by a thin margin.** On 41 satellite images from 2021 to 2026, never used to build it, the reconstructed level matched lake area at r 0.90 (95% interval 0.77 to 0.97), with error 47% below the best simple baseline.
 
+Read this too: eight images show one long shutdown, so there are 34 distinct lake states, under the test's own minimum of 40. A plain clipped energy balance did better (r 0.92) than the filter tested here. The method failed at Cruachan. Winter is untested. No trading value was found.
+
+- [Result in full](RESULT.md)
 - [Frozen test and pass rule](CANDIDATE.md)
 - [Changes made in review, before the test](CHANGES_BEFORE_UNSEALING.md)
 - [Everything explored](RESEARCH_LEDGER.md)

@@ -31,3 +31,6 @@ Everything explored to reach this test. A reader should know it was picked from 
 **This candidate.** An earlier check on 2020 tried 4 efficiencies and 3 water measures (r 0.84, 0.67, 0.40) and saw all three. Then: 32 clipping settings, 14 evidence runs, 12 water rules judged without the gauge, about 45 comparisons of gauge, baseline and robustness variants with the satellite, and about 100 usefulness comparisons, all without a usable gain. The pre-test review added 5 comparators and 3 sensitivity checks on discovery data.
 
 **Choice of finalists.** Two of the ten were chosen for one test each before either holdout was opened. No other holdout of this round was opened. Further screening was going on in a separate folder and is not counted here.
+
+# After the test (2026-12-26)
+Reservoir gauge was run once: pass on the frozen rule, with 41 images against a minimum of 40. After the result was known: one independent rewrite, 4 alternative image counts, breakdowns by year, season and satellite, 2 other capacities tried at each second lake for reading only, and the descriptive measures named beforehand. None of these changes the verdict, and one of them (counting each lake state once) weakens it.

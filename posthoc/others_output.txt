@@ -1,0 +1,20 @@
+ffes images 105 distinct states 103 C 4447 r by year {2019: (9, 0.37), 2020: (17, 0.87), 2021: (12, 0.57), 2023: (10, 0.9), 2024: (12, 0.72), 2025: (21, 0.82), 2026: (24, 0.86)}
+   eta by year {2019: 0.682, 2020: 0.698, 2021: 0.715, 2022: 0.753, 2023: 0.746, 2024: 0.766, 2025: 0.772, 2026: 0.76}  other capacities (not a rerun, for reading only) {1500.0: 0.86, 3000.0: 0.83}
+crua images 99 distinct states 97 C 25943 r by year {2019: (8, 0.5), 2020: (9, 0.14), 2021: (10, -0.5), 2023: (17, 0.29), 2024: (8, 0.56), 2025: (26, -0.31), 2026: (18, 0.87)}
+   eta by year {2019: 1.038, 2020: 1.05, 2021: 0.9, 2022: 0.936, 2023: 0.885, 2024: 0.871, 2025: 0.907, 2026: 0.918}  other capacities (not a rerun, for reading only) {7000.0: 0.67, 10000.0: 0.46}
+S2C_T30UVD_20250403T112404_L2A whole-lake area ha 15.89 core still wet 0.997
+S2C_T30UVD_20250406T113345_L2A whole-lake area ha 15.87 core still wet 0.993
+S2B_T30UVD_20250408T112114_L2A whole-lake area ha 15.82 core still wet 0.997
+S2A_T30UVD_20250408T113330_L2A whole-lake area ha 15.92 core still wet 0.993
+S2B_T30UVD_20250411T113320_L2A whole-lake area ha 15.88 core still wet 0.994
+S2B_T30UVD_20250501T113319_L2A whole-lake area ha 16.03 core still wet 0.997
+S2B_T30UVD_20250508T112114_L2A whole-lake area ha 15.92 core still wet 0.998
+S2A_T30UVD_20250508T113329_L2A whole-lake area ha 16.1 core still wet 0.997
+S2C_T30UVD_20250513T112130_L2A whole-lake area ha 16.0 core still wet 0.998
+S2A_T30UVD_20250515T112128_L2A whole-lake area ha 15.99 core still wet 0.998
+S2C_T30UVD_20250516T113334_L2A whole-lake area ha 16.03 core still wet 0.999
+S2B_T30UVD_20250518T112113_L2A whole-lake area ha 15.9 core still wet 0.998
+S2A_T30UVD_20250518T113332_L2A whole-lake area ha 16.02 core still wet 0.996
+S2B_T30UVD_20250521T113318_L2A whole-lake area ha 16.09 core still wet 0.997
+S2C_T30UVD_20250712T112136_L2A whole-lake area ha 16.76 core still wet 1.0
+

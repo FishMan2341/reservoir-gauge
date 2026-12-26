@@ -1,0 +1,17 @@
+discovery images 23 r 0.9661
+holdout images 41 months 24
+gauge          error 1.310 ha  r 0.9097  95% [0.779 0.978]
+net24          error 2.734 ha  r 0.2979  95% [0.112 0.474]
+net48          error 2.627 ha  r 0.5192  95% [0.292 0.696]
+net120         error 2.633 ha  r 0.6243  95% [0.385 0.792]
+net168         error 2.735 ha  r 0.4414  95% [0.102 0.687]
+clip one-way   error 1.385 ha  r 0.8855  95% [0.77 0.96]
+clip two-way   error 1.084 ha  r 0.9223  95% [0.803 0.983]
+centred 7d     error 2.669 ha  r 0.6218  95% [0.351 0.853]
+centred 14d    error 2.572 ha  r 0.6624  95% [0.405 0.858]
+centred 30d    error 2.310 ha  r 0.7138  95% [0.491 0.891]
+constant       error 2.883 ha
+gauge error below best simple (net48): 0.501  95% [0.302 0.728]
+gauge error below best centred (centred 30d): 0.433  95% [0.266 0.649]
+gauge error below one-way clip (clip one-way): 0.054  95% [-0.13   0.417]
+gauge error below two-way clip (clip two-way): -0.209  95% [-0.441 -0.121]
