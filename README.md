@@ -1,7 +1,15 @@
 # Reservoir Gauge
-**The finding.** The energy stored in Dinorwig, Britain's largest pumped-storage plant, can be rebuilt from its public electricity meter with a one-line energy balance: on 41 satellite images from 2021 to 2026 that were never used to build it, the rebuilt level tracked the area of the lake with a correlation of 0.92. That is a narrow result, because eight of those images show one long shutdown (34 distinct lake states, too few for the test's own bar), the tested version was a more complex filter that did slightly worse (0.90), the method failed at one of two other lakes and was no better than simple net pumping at the second, and winter is untested.
+How full is the upper lake of Dinorwig, Britain's largest pumped-storage plant? This project estimates it from the plant's public electricity meter and checks the estimate against satellite images of the lake.
 
-It did not help forecast output, pumping or price. Nobody in the industry has been asked whether it is useful.
+**The result.** On 41 images from 2021 to 2026 that were never used to build the method, the estimated level and the area of the lake had a correlation of **0.90**. The rule and pass marks were pushed to GitHub before the one test run.
+
+**The pass was thin.**
+- Eight of the images show one long shutdown, so there are 34 distinct lake states. A stricter count would have missed the pass mark.
+- A plain energy balance did slightly better (0.92) than the filter that was tested. The tool uses the plain one, a choice made after seeing the result.
+- The method failed at one of two other lakes. At the second it was no better than simple net pumping.
+- Winter is untested.
+- It gave no usable gain in forecasting output, pumping or price.
+- Nobody in the industry has been asked whether it is useful.
 
 - [Asset report on Dinorwig, 2019 to 2026](ASSET_REPORT.md), with a benchmark against the other three British plants
 - [Data and images for reuse](site-data/SCHEMA.md)
@@ -32,7 +40,7 @@ At Ffestiniog, Cruachan and Foyers `report` gives only what public filings show,
 
 ```
 $ reservoir-gauge level cruachan --start 2024-01-01 --end 2024-06-01
-error: No stored-energy level for Cruachan. Failed its test (r 0.13). ...
+error: No stored-energy level for Cruachan. Failed its test (r 0.12). ...
 ```
 
 `--unvalidated --storage-mwh N` shows the raw balance anyway. Every row is then marked UNVALIDATED and has no error band.
@@ -52,7 +60,7 @@ Same 41 unseen images of Dinorwig's upper lake.
 | Estimate | Correlation with lake area (95% interval) | Error, hectares |
 |---|---|---:|
 | **Plain 75% balance, both ways (this tool)** | **0.92** (0.81 to 0.98) | **1.08** |
-| Filter, the version the test was written for | 0.90 (0.77 to 0.97) | 1.39 |
+| Filter, the version that was tested | 0.90 (0.77 to 0.97) | 1.39 |
 | Plain 75% balance, one way | 0.89 (0.77 to 0.96) | 1.38 |
 | Net pumping less its 30-day average | 0.71 (0.48 to 0.89) | 2.31 |
 | Net pumping over 48 hours | 0.52 (0.29 to 0.70) | 2.63 |
@@ -61,7 +69,7 @@ Same 41 unseen images of Dinorwig's upper lake.
 | Other lake | Images | Correlation | Outcome |
 |---|---:|---:|---|
 | Ffestiniog | 105 | 0.76 | Met its bar of 0.70, but net pumping did as well (0.78) and the energy scale was wrong |
-| Cruachan | 99 | 0.13 | Failed. Rain fills the lake and the meter cannot see it |
+| Cruachan | 99 | 0.12 | Failed. Rain also fills the lake, which the meter cannot see, and the automatic size rule gave 26 GWh against about 7 published |
 | Foyers | 0 | | Not tested |
 
 ## Limits
@@ -69,7 +77,7 @@ Same 41 unseen images of Dinorwig's upper lake.
 - **Winter is untested.** One of the 41 images falls between November and February.
 - **History, not live.** The two-way walk uses later data, and the meter arrives about a week late. Rows near the two ends of a window are marked `settled = False`.
 - **Rain and seepage are ignored.** During the 2023 shutdown the lake grew slowly while the meter stood still.
-- **The energy scale is taken from published figures.** One trade source gives 10.4 GWh, not 9.1.
+- **The energy scale is taken from published figures.** One [secondary source](https://chrisbond.substack.com/p/im-sorry-they-havent-a-clue) gives 10.4 GWh, not 9.1.
 
 ## Prior work
 Rebuilding stored energy from public output data is not new. It has been done for Australian batteries and checked against published charge ([arXiv 2607.13002](https://arxiv.org/html/2607.13002)), and [NEMPulse](https://nempulse.com.au/glossary/rte) shows inferred charge. Lake area has long stood in for storage ([example](https://doi.org/10.3390/rs14081860)). British pumped-storage capacity has been estimated from schedules ([arXiv 2506.04107](https://arxiv.org/pdf/2506.04107)). About ten searches found no public stored-energy history of a pumped-storage plant built from its meter and checked against its upper lake from space. Private vendors may have one.
