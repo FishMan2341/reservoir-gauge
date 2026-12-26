@@ -1,6 +1,8 @@
 # Reservoir Gauge
 How full is the upper lake of Dinorwig, Britain's largest pumped-storage plant? This project estimates it from the plant's public electricity meter and checks the estimate against satellite images of the lake.
 
+**Live page: [fishman2341.github.io/reservoir-gauge](https://fishman2341.github.io/reservoir-gauge/)**
+
 **The result.** On 41 images from 2021 to 2026 that were never used to build the method, the estimated level and the area of the lake had a correlation of **0.90**. The rule and pass marks were pushed to GitHub before the one test run.
 
 **The pass was thin.**
