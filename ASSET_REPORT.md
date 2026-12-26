@@ -56,7 +56,7 @@ Every number is one of two kinds:
 - Every outage of 14 days or more matches an outage notice from the operator. These spells make up 92% of all unit-days at zero.
 - The work is public. Two of six main inlet valves were replaced in 2023, which meant draining the station, with the other four planned for 2025 ([Water Power Magazine](https://www.waterpowermagazine.com/?p=27643)). A rebuild of up to ten years and up to all six units is being prepared, within a £1bn programme that also covers Ffestiniog ([same, September 2025](https://www.waterpowermagazine.com/analysis/re-planting-the-future-how-dinorwig-and-ffestiniog-are-being-rebuilt-to-power-the-uk-for-decades/)). In July 2026 GE Vernova was chosen to replace the first two units, at 315 MW each, by the end of the decade ([GE Vernova](https://www.gevernova.com/news/press-releases/engie-la-caisse-select-ge-vernova-next-phase-modernization-dinorwig-pumped-storage)).
 
-**Part of it lines up with grid work.** National Grid is replacing the cables and the substation that connect the station. Ofgem's [2023 consultation](https://www.ofgem.gov.uk/sites/default/files/2023-01/Dinorwig-Pentir%20Project%20Assessment%20Consultation_Finalv21674746351301.pdf) (paragraph 3.2 and its footnote) set out three outage windows starting in April 2024, 2025 and 2026, each replacing the substation bays of two generators. Long outages of two units began at the end of March in each of those years: DINO-5 and 6, then DINO-3 and 4, then DINO-1 and 2. The first new circuit was switched on in January 2025, the month DINO-5 and 6 came back, and [the second](https://www.waterpowermagazine.com/news/national-grid-energises-second-dinorwig-pentir-circuit/) by April 2026, weeks after DINO-3 and 4 did. The notices say "electrical" for 2024 and 2026 and "mechanical" for 2025, when valves were also due. No source ties these outages to the grid work by name. The link is this project's reading of the dates.
+**Part of it lines up with grid work.** National Grid is replacing the cables and the substation that connect the station. Ofgem's [2023 consultation](https://www.ofgem.gov.uk/sites/default/files/2023-01/Dinorwig-Pentir%20Project%20Assessment%20Consultation_Finalv21674746351301.pdf) (paragraph 3.2 and its footnote) set out three outage windows starting in April 2024, 2025 and 2026, each replacing the substation bays of two generators. Long outages of two units began at the end of March in each of those years: DINO-5 and 6, then DINO-3 and 4, then DINO-1 and 2. (In 2025 the other four were out as well for part of the time.) The first new circuit was switched on in January 2025, the month DINO-5 and 6 came back (DINO-2 returned that month too), and [the second](https://www.waterpowermagazine.com/news/national-grid-energises-second-dinorwig-pentir-circuit/) by April 2026, weeks after DINO-3 and 4 did. The notices say "electrical" for 2024 and 2026 and "mechanical" for 2025, when valves were also due. No source ties these outages to the grid work by name. The link is this project's reading of the dates.
 
 **Not known:** how much of the fall is grid work and how much is the plant, what kept DINO-1 out for so long beyond the notice's word "mechanical", and whether all four remaining valves were finished in 2025. No public source was found for any of these.
 
@@ -148,7 +148,7 @@ Station standstills of three days or more, with no unit pumping or generating:
 
 Over all 2,543 days, stored energy covered less than four hours of declared output on 40% of days and less than two on 4%. This says what was in the lake, not what the plant could be relied on for: the operator can refill before a tight evening.
 
-**No public filing gives this for these plants.** Since 25 June 2026 Elexon has carried a new filing: the energy a unit could still deliver, or take in, if the grid operator called on it (rule change [GC0166](https://www.neso.energy/news/gc0166-goes-live-enabling-smarter-use-limited-duration-assets)). NESO moved units over in stages, five at first. On the morning of 10 December 294 units filed it, mostly batteries and groups of small sites. Elexon held no such record for any of the 16 pumped-storage units from 20 June to 26 December 2026.
+**No public filing gives this for these plants.** Since 25 June 2026 Elexon has carried a new filing: the energy a unit could still deliver, or take in, if the grid operator called on it (rule change [GC0166](https://www.neso.energy/news/gc0166-goes-live-enabling-smarter-use-limited-duration-assets)). NESO moved units over in stages, five at first. In six hours of 10 December 294 units filed it, mostly batteries and groups of small sites. Elexon held no such record for any of the 16 pumped-storage units from 20 June to 26 December 2026.
 
 This is not a failing. NESO's [guide](https://www.neso.energy/document/381741/download) presents the filing as a tool for "electricity storage modules". The [Grid Code](https://www.neso.energy/document/385426/download) says a pumped-storage unit does not count as part of an electricity storage unit unless its owner declares it. The proposer wanted every technology to file, but units not limited by energy can stay on a default value ([final report](https://www.neso.energy/document/364346/download), page 6). No document was found that says whether pumped storage is expected to file.
 
@@ -211,7 +211,7 @@ Most gaps are under 2%. Output in 2022 (+3.1%) and input in 2022 and 2025 (+3.8%
 | FOYE-2 | 802.5 | 805.5 | 336.5 | 616.5 | 91% |
 <!-- end -->
 
-**The operator's own words about the lake.** Outage notices on seven dates mention the lake or its storage, and on six of them they say which way. All six agree with the inferred level. A second search of all 2,449 Dinorwig notices found none that disagree. Notices that cap how long a unit may run were left out, because they do not mention the lake.
+**The operator's own words about the lake.** Outage notices on seven dates mention the lake or its storage, and on six of them they say which way. All six agree with the inferred level. A second search, by eye, of every cause given in 2,449 Dinorwig notices (latest versions) found none that disagree. Notices that cap how long a unit may run were left out, because they do not mention the lake.
 
 | Date | The notice says | Inferred level |
 |---|---|---:|
@@ -285,9 +285,9 @@ Nobody in the industry has been asked. These are decisions the measures would be
 
 | Who | Decision | Measures |
 |---|---|---|
-| Buyer or lender on an existing plant | Price and warranties. Is the availability the seller shows the availability the grid saw? | Declared share, outage list, efficiency, cycles |
+| Buyer or lender on an existing plant | Price and warranties, checked against what the plant declared to the grid | Declared share, outage list, efficiency, cycles |
 | Developer or lender under cap and floor | How much downtime to assume against a 90% target, with major overhauls included | Availability by unit over eight years, four plants |
-| Regulator or adviser | Does a sample year stand for the fleet? | The same, for all sixteen units |
+| Regulator or adviser | How much one year can say about a fleet | The same, for all sixteen units |
 | Adequacy analyst | How long could a declared MW last? | Hours backed by stored energy (inferred) |
 
 Stakes in such plants do change hands. CDPQ agreed to buy 25% of Dinorwig's owner in September 2024 ([La Caisse](https://www.lacaisse.com/en/node/11836)). The price was not disclosed.
